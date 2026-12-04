@@ -441,7 +441,8 @@ const MICRO={MNQ:10,MES:10,MGC:10,MBT:1};
 const SETUPS=['IFVG','FVG','Order Block','Breaker','BPR','Liquidez externa','Otro'];
 const CHECK=['Bias HTF alineado','Entrada dentro de la ventana 09:30–11:00 NY','Tamaño según la calculadora','Gestión según el plan','Sin revancha ni FOMO'];
 const EMO=['Calmado','Confiado','Ansioso','FOMO','Frustrado','Eufórico'];
-const FIRMS={apex25:{label:'Apex 25K (futuros)',mode:'futuros',size:25000,target:1500,dd:1000,ddType:'trailing',stopAt:25100,daily:0,maxC:4,consist:30,minDays:0},apex50:{label:'Apex 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2500,ddType:'trailing',stopAt:50100,daily:0,maxC:10,consist:30,minDays:0},top50:{label:'Topstep 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2000,ddType:'eod',stopAt:50000,daily:1000,maxC:5,consist:50,minDays:2},ftmo100:{label:'FTMO 100K (CFD)',mode:'cfd',size:100000,target:10000,dd:10000,ddType:'static',stopAt:0,daily:5000,maxC:0,consist:0,minDays:4},custom:{label:'Personalizada'}};
+const FIRMS={apex25:{label:'Apex 25K (futuros)',mode:'futuros',size:25000,target:1500,dd:1000,ddType:'trailing',stopAt:25100,daily:0,maxC:4,consist:30,minDays:0},apex50:{label:'Apex 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2500,ddType:'trailing',stopAt:50100,daily:0,maxC:10,consist:30,minDays:0},top50:{label:'Topstep 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2000,ddType:'eod',stopAt:50000,daily:1000,maxC:5,consist:50,minDays:2},ftmo100:{label:'FTMO 100K (CFD)',mode:'cfd',size:100000,target:10000,dd:10000,ddType:'static',stopAt:0,daily:5000,maxC:0,consist:0,minDays:4},lucidflex25:{label:'Lucid Flex 25K (futuros)',mode:'futuros',size:25000,target:1250,dd:1000,ddType:'eod',stopAt:25100,daily:0,maxC:2,consist:50,minDays:0,fundedConsist:0,scale:[[0,1],[1000,2]],notes:'LucidFlex 25K: MLL $1.000 EOD trailing; se bloquea en $25.100 al cerrar sobre $26.100 o tras el primer retiro. Sin pérdida diaria (salvo que hayas comprado la opción DLL). Evaluación: objetivo $1.250, consistencia 50 %, 2 mini / 20 micro. Fondeada: sin consistencia, escalado 1 mini hasta $1.000 de beneficio y 2 mini desde $1.000; retiro máx. $1.000 por solicitud.'},custom:{label:'Personalizada'}};
+function effMaxC(a,s){const f=FIRMS[a.firm];if(a.kind==='fondeo'&&a.phase==='Fondeada'&&f&&f.scale){let m=0;for(const [p,c] of f.scale)if((s?s.profit:0)>=p)m=c;return m}return N(a.maxC)}
 
 const S={accounts:[],trades:[],reports:[],ff:[],acc:'all',period:'30',view:'panel',cal:null,rep:{semanal:null,diario:null},ffSel:null,reg:'all',jr:'all',jq:'',dir:'long',mode:'pct',drawer:null};
 let sb=null,assets=null,sample=null,live=false;const CFG=window.HERMETIC_CONFIG||{};
@@ -559,6 +560,7 @@ function renderAccounts(){const g=$('#accGrid');if(!S.accounts.length){g.innerHT
       if(N(a.daily)){const u=Math.min(100,Math.max(0,-s.todayPnl/N(a.daily)*100));m+=`<div class="meter"><div class="ml"><span>Pérdida diaria usada hoy</span><b>${esc(pct(u))}</b></div><div class="bar"><i class="${u>60?'d':'w'}" style="width:${u.toFixed(1)}%"></i></div></div>`}
       m+=`<div class="stat"><span>Umbral de liquidación</span><b>${s.thr!=null?esc(fmt$(s.thr)):'—'}</b></div>`;
       if(N(a.consist))m+=`<div class="stat"><span>Consistencia (mejor día)</span><b class="${s.consist>N(a.consist)?'wn':''}">${esc(pct(s.consist))} / máx. ${esc(a.consist)} %</b></div>`;
+      if(effMaxC(a,s))m+=`<div class="stat"><span>Contratos permitidos</span><b>${effMaxC(a,s)} mini · ${effMaxC(a,s)*10} micro</b></div>`;
       if(N(a.minDays))m+=`<div class="stat"><span>Días operados</span><b>${s.days} / ${esc(a.minDays)}</b></div>`}
     let status='';if(fund&&s.room!=null&&s.room<=0)status='<span class="rc SL">Drawdown alcanzado</span>';else if(fund&&N(a.target)&&s.profit>=N(a.target))status='<span class="rc TP">Objetivo alcanzado</span>';
     return`<div class="card acc"><div class="jh"><span class="tag ${fund?'fondeo':'real'}">${fund?'Fondeo · '+esc(a.phase||'Evaluación'):'Real'}</span><span class="note">${esc(a.mode==='cfd'?'CFD':'Futuros')}</span></div>
@@ -579,7 +581,8 @@ function openAcc(a){editAcc=a||null;$('#accFT').textContent=a?'Editar cuenta':'N
   for(const [k,id] of Object.entries(AF))$('#'+id).value=d[k]??'';$('#aFund').hidden=$('#aKind').value!=='fondeo';$('#ovAcc').hidden=false;$('#aName').focus()}
 $('#accNew').onclick=()=>openAcc();
 $('#aKind').onchange=()=>{$('#aFund').hidden=$('#aKind').value!=='fondeo';if($('#aKind').value==='fondeo'){$('#aBase').value='dd';if(N($('#aRisk').value)<=2)$('#aRisk').value=20}};
-$('#aPreset').onchange=()=>{const f=FIRMS[$('#aPreset').value];if(!f||!f.size)return;for(const k of ['mode','size','target','dd','ddType','stopAt','daily','maxC','consist','minDays'])$('#'+AF[k]).value=f[k];if(!$('#aBroker').value)$('#aBroker').value=f.label.split(' ')[0]};
+const phaseCons=()=>{const f=FIRMS[$('#aPreset').value];if(f&&f.fundedConsist!=null)$('#aCons').value=$('#aPhase').value==='Fondeada'?f.fundedConsist:f.consist};$('#aPhase').onchange=phaseCons;
+$('#aPreset').onchange=()=>{const f=FIRMS[$('#aPreset').value];if(!f||!f.size)return;if(f.notes&&!$('#aNotes').value)$('#aNotes').value=f.notes;setTimeout(phaseCons);for(const k of ['mode','size','target','dd','ddType','stopAt','daily','maxC','consist','minDays'])$('#'+AF[k]).value=f[k];if(!$('#aBroker').value)$('#aBroker').value=f.label.split(' ')[0]};
 $('#accForm').onsubmit=async e=>{e.preventDefault();const o=editAcc?clone(editAcc):{createdAt:Date.now()};for(const [k,id] of Object.entries(AF)){const v=$('#'+id).value;o[k]=NUMF.includes(k)?N(v):v}
   if(o.kind!=='fondeo'){for(const k of ['target','dd','stopAt','daily','maxC','consist','minDays'])o[k]=0}
   await put('accounts',editAcc?editAcc.id:'a'+uid(),o);$('#ovAcc').hidden=true;toast('Cuenta guardada','ok')};
@@ -624,7 +627,7 @@ function calc(){const a=accById($('#cAcc').value),out=(q,u)=>{$('#rQ').textConte
   if(Number.isFinite(rr))ck.push([rr>=2?'ok':'wa',rr>=2?`R:R de ${fx(rr,2)} cumple el mínimo de 2.`:`R:R de ${fx(rr,2)} por debajo de 2.`]);
   if(a.kind==='fondeo'){if(s.room!=null)ck.push([risk<s.room*.5?'ok':risk<s.room?'wa':'ko',`Este stop consume ${pct(risk/(s.room||1)*100)} del drawdown disponible (${fmt$(s.room)}).`]);
     if(s.dailyRoom!=null)ck.push([risk<=s.dailyRoom?'ok':'ko',`Pérdida diaria disponible: ${fmt$(s.dailyRoom)}.`]);
-    if(N(a.maxC)&&!cfd){const eq=q/(MICRO[$('#cInst').value]||1);ck.push([eq<=N(a.maxC)?'ok':'ko',`Equivale a ${fx(eq,1)} mini; la firma permite ${a.maxC}.`])}}
+    const mc=effMaxC(a,s);if(mc&&!cfd){const eq=q/(MICRO[$('#cInst').value]||1);ck.push([eq<=mc?'ok':'ko',`Equivale a ${fx(eq,1)} mini; la firma permite ${mc}${FIRMS[a.firm]?.scale&&a.phase==='Fondeada'?' según el escalado actual':''}.`])}}
   const mt=N(a.maxTrades);if(mt)ck.push([s.tradesToday<mt?'ok':'ko',`Trades hoy: ${s.tradesToday} de ${mt}.`]);
   const m=toMin($('#cTime').value);if(m!=null)ck.push([m>=570&&m<=660?'ok':'wa',m>=570&&m<=660?'Dentro de la ventana de entradas 09:30–11:00 NY.':'Fuera de la ventana de entradas 09:30–11:00 NY.']);
   if(q>0&&!ck.some(c=>c[0]==='ko'&&c[1].includes('lado')||c[1].startsWith('El stop')))CALC={acc:a.id,sym:$('#cInst').value,dir:S.dir,qty:q,pv,entry:en,sl,tp:tp||null,slPts:slP,tpPts:tpP,risk,reward:rew,rr:Number.isFinite(rr)?rr:null,comm:q*com,spread:sp};
