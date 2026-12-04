@@ -134,7 +134,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
 .stat span{flex:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:13px;border:1px solid var(--line2);background:rgba(6,16,44,.6)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:4px;border-radius:13px;border:1px solid var(--line2);background:rgba(6,16,44,.6)}
 .seg button{min-height:40px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:600;color:var(--mut)}
 .seg button[disabled]{opacity:.4;cursor:not-allowed}
 .seg button.on.l{background:rgba(47,224,160,.2);color:var(--up)}.seg button.on.s{background:rgba(255,93,125,.2);color:var(--dn)}.seg button.on.n{background:rgba(61,123,255,.3);color:#fff}
@@ -155,6 +155,18 @@ tr:hover td{background:rgba(61,123,255,.05)}
 .rc{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .rc.TP{background:rgba(47,224,160,.16);color:var(--up)}.rc.SL{background:rgba(255,93,125,.16);color:var(--dn)}.rc.BE{background:rgba(155,184,255,.14);color:var(--ice)}.rc.MAN{background:rgba(67,210,255,.14);color:var(--cy)}.rc.Abierta{background:rgba(255,181,71,.16);color:var(--warn)}
 .tacts{display:flex;gap:5px;flex-wrap:nowrap}
+.mgmt{margin:6px 0 16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(67,210,255,.25);background:rgba(67,210,255,.06);font-size:13.5px}.mgmt b{color:var(--cy)}.mgmt ul{margin:6px 0 0;padding-left:18px}
+.pck{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid rgba(120,170,255,.08);font-size:14px}.pck select{min-height:38px;padding:6px 10px;font-size:14px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:6px;white-space:nowrap}.badge.r{background:rgba(255,93,125,.16);color:var(--dn)}.badge.w{background:rgba(255,181,71,.16);color:var(--warn)}.badge.g{background:rgba(47,224,160,.15);color:var(--up)}
+.badge.b{background:rgba(67,210,255,.15);color:var(--cy)}
+.flr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flr .dotl{width:10px;height:10px;border-radius:50%;flex:none}.flr .dotl.mov{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:pulse 2s infinite}.flr .dotl.blq{background:var(--up);box-shadow:0 0 10px var(--up)}
+@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.flr .dotl.mov{animation:none}}
+.fbox{margin:4px 0 14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(4,12,34,.55)}.fbox.or{border-color:rgba(255,154,60,.6);background:rgba(255,154,60,.08)}.fbox.rd{border-color:rgba(255,93,125,.65);background:rgba(255,93,125,.08)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:10px}.fgrid div{font-size:12px;color:var(--mut)}.fgrid b{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:16px;color:var(--ink);white-space:nowrap}
+.kpi.alert{border-color:rgba(255,93,125,.6);background:rgba(255,93,125,.08)}.kpi.alert b{color:var(--dn)}
+tr.cur td{background:rgba(67,210,255,.12);font-weight:600}tr.cur td:first-child{color:var(--cy)}
+.chip.qk{min-width:64px}
+.pstate{padding:12px 16px;border-radius:14px;font-weight:600;margin-bottom:14px}.pstate.ok{background:rgba(47,224,160,.12);color:var(--up);border:1px solid rgba(47,224,160,.4)}.pstate.ko{background:rgba(255,93,125,.12);color:var(--dn);border:1px solid rgba(255,93,125,.45)}.pstate.wa{background:rgba(255,181,71,.12);color:var(--warn);border:1px solid rgba(255,181,71,.45)}
 .otr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(120,170,255,.1)}.otr:first-child{border-top:0}.otr .tacts{flex-wrap:wrap;justify-content:flex-end}
 .avh{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px;align-items:start}.avh .bal{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(30px,4vw,44px);margin:10px 0 2px;white-space:nowrap}
 .minik{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}.minik .kpi b{font-size:18px}
@@ -324,6 +336,7 @@ tr:hover td{background:rgba(61,123,255,.05)}
 <section class="view" id="v-cuenta" hidden>
   <div class="ch"><a class="btn sm" href="#cuentas">← Todas las cuentas</a><div><button class="btn sm pri" id="avCalc">Calcular entrada</button><button class="btn sm" id="avEdit">Editar cuenta</button></div></div>
   <div class="card" id="avHead"></div>
+  <div class="card" id="avPlan" hidden></div>
   <div class="grid2">
     <div class="card"><div class="ch"><h3>Operaciones abiertas</h3><span class="note" id="avOpenN"></span></div><div id="avOpen"></div></div>
     <div class="card"><div class="ch"><h3>Resumen de hoy</h3><span class="note" id="avTodayD"></span></div><div id="avToday"></div></div>
@@ -348,9 +361,14 @@ tr:hover td{background:rgba(61,123,255,.05)}
       <h3 style="margin-bottom:16px">Planificar la entrada</h3>
       <div class="frow"><div class="f"><label for="cAcc">Cuenta</label><select id="cAcc"></select></div><div class="f"><label for="cInst">Instrumento</label><select id="cInst"></select></div></div>
       <div class="f"><label>Dirección</label><div class="seg" id="cDir"><button type="button" class="on l" data-d="long">Long ▲</button><button type="button" class="s" data-d="short">Short ▼</button></div></div>
-      <div class="frow"><div class="f"><label for="cEn">Entrada</label><input id="cEn" type="number" step="any" inputmode="decimal" placeholder="21450.25"></div><div class="f"><label for="cSl">Stop loss</label><input id="cSl" type="number" step="any" inputmode="decimal" placeholder="21410.25"></div><div class="f"><label for="cTp">Take profit</label><input id="cTp" type="number" step="any" inputmode="decimal" placeholder="21550.25"></div></div>
+      <div id="rmW" hidden>
+        <div class="frow"><div class="f"><label for="cBal">Saldo actual (USD)</label><input id="cBal" type="number" step="any" inputmode="decimal"></div><div class="f"><label for="cPct">% de riesgo por operación</label><input id="cPct" type="number" step="any" inputmode="decimal" value="1"></div></div>
+        <div class="chips" id="cPctQ" style="margin:-4px 0 14px"><button type="button" class="chip qk" data-v="0.5">0,5 %</button><button type="button" class="chip qk on" data-v="1">1 %</button><button type="button" class="chip qk" data-v="1.5">1,5 %</button><button type="button" class="chip qk" data-v="2">2 %</button></div>
+        <div class="frow"><div class="f"><label for="cSlP">Stop (puntos)</label><input id="cSlP" type="number" step="any" inputmode="decimal" value="40"></div><div class="f"><label for="cTpP">Objetivo (puntos)</label><input id="cTpP" type="number" step="any" inputmode="decimal" value="100"></div><div class="f"><label for="cMaxT">Máx. trades por día</label><input id="cMaxT" type="number" step="1" inputmode="numeric" value="2"></div></div>
+      </div>
+      <div class="frow"><div class="f"><label for="cEn" id="cEnL">Entrada</label><input id="cEn" type="number" step="any" inputmode="decimal" placeholder="21450.25"></div><div class="f"><label for="cSl">Stop loss</label><input id="cSl" type="number" step="any" inputmode="decimal" placeholder="21410.25"></div><div class="f"><label for="cTp">Take profit</label><input id="cTp" type="number" step="any" inputmode="decimal" placeholder="21550.25"></div></div>
       <div class="frow">
-        <div class="f"><label>Riesgo en</label><div class="seg" id="cMode"><button type="button" class="on n" data-m="pct">%</button><button type="button" class="n" data-m="usd">USD</button></div></div>
+        <div class="f"><label>Riesgo en</label><div class="seg" id="cMode"><button type="button" class="on n" data-m="pct">%</button><button type="button" class="n" data-m="usd">USD</button><button type="button" class="n" data-m="plan" id="cModePlan" hidden>Plan</button></div></div>
         <div class="f"><label for="cVal" id="cValL">Riesgo (%)</label><input id="cVal" type="number" step="any" inputmode="decimal"></div>
         <div class="f" id="cBaseW"><label for="cBase">Calcular % sobre</label><select id="cBase"><option value="bal">Balance</option><option value="dd">Drawdown disponible</option></select></div>
       </div>
@@ -366,13 +384,17 @@ tr:hover td{background:rgba(61,123,255,.05)}
     </div>
     <div class="card">
       <div class="res-big"><div class="q" id="rQ">—</div><div class="u" id="rU">Completa entrada y stop</div></div>
-      <div class="rgrid">
+      <div class="rgrid" id="rReal" hidden></div>
+      <p class="note" id="rRealN" hidden style="margin:10px 0 0">Recalcula con el saldo actual antes de cada sesión.</p>
+      <div class="rgrid" id="rStd">
         <div class="kpi"><span>Riesgo real</span><b id="rRisk">—</b><small id="rRiskP"></small></div>
         <div class="kpi"><span>Beneficio objetivo</span><b id="rRew" class="up">—</b><small id="rRewP"></small></div>
         <div class="kpi"><span>Relación R:R</span><b id="rRR">—</b><small id="rPts"></small></div>
         <div class="kpi"><span>Presupuesto de riesgo</span><b id="rBud">—</b><small id="rBudN"></small></div>
       </div>
+      <div class="fbox" id="rFloor" hidden></div>
       <ul class="checks" id="rChk"></ul>
+      <div class="mgmt" id="rMgmt" hidden></div>
       <button class="btn pri" id="rSave" style="width:100%">Registrar entrada</button>
     </div>
   </div>
@@ -380,6 +402,10 @@ tr:hover td{background:rgba(61,123,255,.05)}
     <div class="ch"><h3>Registro de entradas</h3><div class="chips" id="regF"><button class="chip on" data-f="all">Todas</button><button class="chip" data-f="open">Abiertas</button><button class="chip" data-f="closed">Cerradas</button></div></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Hora</th><th>Inst.</th><th>Dir.</th><th class="n">Cant.</th><th class="n">Entrada</th><th class="n">Riesgo</th><th class="n">R:R</th><th>Setup</th><th>Resultado</th><th class="n">P&amp;L</th><th>Acciones</th></tr></thead><tbody id="regB"></tbody></table></div>
     <p class="note" id="regE"></p>
+  </div>
+  <div class="card" id="rTblC" hidden>
+    <div class="ch"><h3>Tabla de referencia · tamaño permitido</h3><span class="note" id="rTblN"></span></div>
+    <div class="scroll"><table><thead><tr><th>Saldo</th><th class="n">0,5 %</th><th class="n">1 %</th><th class="n">1,5 %</th><th class="n">2 %</th></tr></thead><tbody id="rTbl"></tbody></table></div>
   </div>
 </section>
 
@@ -410,6 +436,7 @@ tr:hover td{background:rgba(61,123,255,.05)}
     <div class="ch"><h3 id="accFT">Nueva cuenta</h3><button type="button" class="ib" data-close aria-label="Cerrar">✕</button></div>
     <div class="frow"><div class="f"><label for="aName">Nombre</label><input id="aName" required placeholder="Apex 25K · MNQ"></div><div class="f"><label for="aKind">Tipo</label><select id="aKind"><option value="real">Real</option><option value="fondeo">Fondeo</option></select></div><div class="f"><label for="aMode">Producto</label><select id="aMode"><option value="futuros">Futuros</option><option value="cfd">CFD</option></select></div></div>
     <div class="frow"><div class="f"><label for="aBroker">Bróker o firma</label><input id="aBroker" placeholder="Apex Trader Funding"></div><div class="f"><label for="aSize">Balance inicial (USD)</label><input id="aSize" type="number" step="any" required></div><div class="f"><label for="aComm">Comisión ida y vuelta por contrato/lote</label><input id="aComm" type="number" step="any" value="0"></div></div>
+    <div class="frow"><div class="f"><label for="aLot">Valor de 1 lote CFD (USD por punto)</label><input id="aLot" type="number" step="any" value="1"></div><div class="f"><label for="aSpread">Spread del bróker CFD (puntos)</label><input id="aSpread" type="number" step="any" value="1.5"></div></div>
     <div class="frow"><div class="f"><label for="aRisk">Riesgo por defecto (%)</label><input id="aRisk" type="number" step="any" value="1"></div><div class="f"><label for="aBase">% calculado sobre</label><select id="aBase"><option value="bal">Balance</option><option value="dd">Drawdown disponible</option></select></div><div class="f"><label for="aMaxT">Máx. trades por día</label><input id="aMaxT" type="number" step="1" value="2"></div></div>
     <fieldset id="aFund" style="border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px">
       <legend style="padding:0 8px;color:var(--ice);font-weight:600">Reglas de la firma</legend>
@@ -418,6 +445,12 @@ tr:hover td{background:rgba(61,123,255,.05)}
       <div class="frow"><div class="f"><label for="aStop">El trailing se detiene en</label><input id="aStop" type="number" step="any" placeholder="balance"></div><div class="f"><label for="aDaily">Pérdida diaria máx.</label><input id="aDaily" type="number" step="any" placeholder="0 = sin regla"></div><div class="f"><label for="aMaxC">Máx. contratos (mini)</label><input id="aMaxC" type="number" step="any" placeholder="0 = sin regla"></div></div>
       <div class="frow"><div class="f"><label for="aCons">Consistencia máx. (% mejor día)</label><input id="aCons" type="number" step="any" placeholder="0 = sin regla"></div><div class="f"><label for="aMinD">Días mínimos</label><input id="aMinD" type="number" step="1" placeholder="0"></div></div>
       <p class="note" style="margin:0">Las plantillas son valores de referencia; confirma las reglas vigentes de tu plan con la firma.</p>
+    </fieldset>
+    <fieldset id="aPlanF" style="border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px">
+      <legend style="padding:0 8px;color:var(--ice);font-weight:600">Plan de riesgo de fondeo</legend>
+      <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="aPlanOn">Aplicar el plan en la calculadora, el journal y la vista de cuenta</label>
+      <div class="frow" id="aPlanGrid"></div>
+      <p class="note" style="margin:0">El tamaño sale de la escalera por colchón (piso − balance de cierre del día anterior). Los límites bloquean el registro salvo que lo registres como ruptura.</p>
     </fieldset>
     <div class="f"><label for="aNotes">Notas</label><input id="aNotes" placeholder="Plan: 1 trade al día, máximo 2"></div>
     <div class="acts"><button class="btn pri" type="submit">Guardar cuenta</button><button class="btn" type="button" data-close>Cancelar</button></div>
@@ -468,7 +501,7 @@ const MICRO={MNQ:10,MES:10,MGC:10,MBT:1};
 const SETUPS=['IFVG','FVG','Order Block','Breaker','BPR','Liquidez externa','Otro'];
 const CHECK=['Bias HTF alineado','Entrada dentro de la ventana 09:30–11:00 NY','Tamaño según la calculadora','Gestión según el plan','Sin revancha ni FOMO'];
 const EMO=['Calmado','Confiado','Ansioso','FOMO','Frustrado','Eufórico'];
-const FIRMS={apex25:{label:'Apex 25K (futuros)',mode:'futuros',size:25000,target:1500,dd:1000,ddType:'trailing',stopAt:25100,daily:0,maxC:4,consist:30,minDays:0},apex50:{label:'Apex 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2500,ddType:'trailing',stopAt:50100,daily:0,maxC:10,consist:30,minDays:0},top50:{label:'Topstep 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2000,ddType:'eod',stopAt:50000,daily:1000,maxC:5,consist:50,minDays:2},ftmo100:{label:'FTMO 100K (CFD)',mode:'cfd',size:100000,target:10000,dd:10000,ddType:'static',stopAt:0,daily:5000,maxC:0,consist:0,minDays:4},lucidflex25:{label:'Lucid Flex 25K (futuros)',mode:'futuros',size:25000,target:1250,dd:1000,ddType:'eod',stopAt:25100,daily:0,maxC:2,consist:50,minDays:0,fundedConsist:0,scale:[[0,1],[1000,2]],notes:'LucidFlex 25K: MLL $1.000 EOD trailing; se bloquea en $25.100 al cerrar sobre $26.100 o tras el primer retiro. Sin pérdida diaria (salvo que hayas comprado la opción DLL). Evaluación: objetivo $1.250, consistencia 50 %, 2 mini / 20 micro. Fondeada: sin consistencia, escalado 1 mini hasta $1.000 de beneficio y 2 mini desde $1.000; retiro máx. $1.000 por solicitud.'},custom:{label:'Personalizada'}};
+const FIRMS={apex25:{label:'Apex 25K (futuros)',mode:'futuros',size:25000,target:1500,dd:1000,ddType:'trailing',stopAt:25100,daily:0,maxC:4,consist:30,minDays:0},apex50:{label:'Apex 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2500,ddType:'trailing',stopAt:50100,daily:0,maxC:10,consist:30,minDays:0},top50:{label:'Topstep 50K (futuros)',mode:'futuros',size:50000,target:3000,dd:2000,ddType:'eod',stopAt:50000,daily:1000,maxC:5,consist:50,minDays:2},ftmo100:{label:'FTMO 100K (CFD)',mode:'cfd',size:100000,target:10000,dd:10000,ddType:'static',stopAt:0,daily:5000,maxC:0,consist:0,minDays:4},lucidflex25:{label:'Lucid Flex 25K (futuros)',mode:'futuros',size:25000,target:1250,dd:1000,ddType:'eod',stopAt:25100,daily:600,maxC:2,consist:40,minDays:0,comm:1.5,maxTrades:2,fundedConsist:0,scale:[[0,1],[1000,2]],plan:true,notes:'LucidFlex 25K · TradingView · MNQ ($2/pt, tick 0,25 = $0,50, ~$1,5 ida y vuelta). MLL $1.000 EOD (piso = máx. balance de cierre − 1.000; punto de bloqueo por confirmar). DLL $600. Consistencia 40 %. Máx. 2 mini / 20 micro (escalado en fondeada: verificar). Entradas 09:30–11:00 NY, flat 11:30.'},custom:{label:'Personalizada'}};
 function effMaxC(a,s){const f=FIRMS[a.firm];if(a.kind==='fondeo'&&a.phase==='Fondeada'&&f&&f.scale){let m=0;for(const [p,c] of f.scale)if((s?s.profit:0)>=p)m=c;return m}return N(a.maxC)}
 
 const S={accounts:[],trades:[],reports:[],ff:[],acc:'all',period:'30',view:'panel',cal:null,rep:{semanal:null,diario:null},ffSel:null,reg:'all',jr:'all',jq:'',dir:'long',mode:'pct',drawer:null};
@@ -480,8 +513,8 @@ function setStore(state,txt){const d=$('#stDot'),t=$('#stTxt');d.className='dot 
 const ROWS={accounts:(c)=>({}),trades:(c)=>({date:c.date||null}),reports:(c)=>({date:c.date||null,kind:c.kind||null}),ffnews:(c)=>({date:c.date||null})};
 function localPut(col,id,c){const a=S[KEY[col]],i=a.findIndex(x=>x.id===id),o={...c,id};i<0?a.push(o):a[i]=o;render()}
 async function put(col,id,obj){const c=JSON.parse(JSON.stringify(obj));delete c.id;localPut(col,id,c);
-  if(!sb)return;const {error}=await sb.from(col).upsert({id,data:c,...ROWS[col](c)});if(error){setStore(false);toast('No se pudo guardar: '+error.message,'dn');throw error}setStore(true)}
-async function del(col,id){S[KEY[col]]=S[KEY[col]].filter(x=>x.id!==id);render();if(!sb)return;const {error}=await sb.from(col).delete().eq('id',id);if(error)toast('No se pudo borrar: '+error.message,'dn')}
+  if(!sb)return;const {error}=await sb.from(col).upsert({id,data:c,...ROWS[col](c)});if(error){setStore(false);toast('No se pudo guardar: '+error.message,'dn');throw error}setStore(true);if(col==='trades')syncFloors()}
+async function del(col,id){S[KEY[col]]=S[KEY[col]].filter(x=>x.id!==id);render();if(!sb)return;const {error}=await sb.from(col).delete().eq('id',id);if(error)toast('No se pudo borrar: '+error.message,'dn');if(col==='trades')syncFloors()}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const accById=id=>S.accounts.find(a=>a.id===id);
 const closed=t=>t.result&&t.result!=='Abierta';
@@ -500,7 +533,7 @@ function stats(ts){let gw=0,gl=0,w=0,l=0,be=0,cum=0,pk=0,mdd=0,cur=0,bw=0,bl=0;c
 function discipline(ts){if(!ts.length)return NaN;let s=0;for(const t of ts){const m=toMin(t.time);const inW=m!=null&&m>=570&&m<=660;const ck=t.checks?Object.values(t.checks).filter(Boolean).length:0;s+=(inW?.5:0)+(t.checks?ck/CHECK.length*.5:.25)}return s/ts.length*100}
 function accStats(a){const ts=S.trades.filter(t=>t.acc===a.id&&closed(t)).sort(cmpT);const size=N(a.size);let bal=size,pk=size;const days={};
   for(const t of ts){bal+=N(t.pnl);pk=Math.max(pk,bal);days[t.date]=(days[t.date]||0)+N(t.pnl)}
-  let eod=size,run=size;for(const d of Object.keys(days).sort()){run+=days[d];eod=Math.max(eod,run)}
+  let eod=size,run=size;{const td0=nyDate();for(const d of Object.keys(days).sort()){if(d>=td0)break;run+=days[d];eod=Math.max(eod,run)}}
   const dd=N(a.dd);let thr=null;
   if(a.kind==='fondeo'&&dd){if(a.ddType==='static')thr=size-dd;else{thr=(a.ddType==='eod'?eod:pk)-dd;if(N(a.stopAt))thr=Math.min(thr,N(a.stopAt))}}
   const today=nyDate(),tp=days[today]||0,profit=bal-size,best=Math.max(0,...Object.values(days));
@@ -587,8 +620,9 @@ function renderAccounts(){const g=$('#accGrid');if(!S.accounts.length){g.innerHT
       m+=`<div class="meter"><div class="ml"><span>Distancia al drawdown</span><b>${esc(fmt$(s.room??0))} / ${esc(fmt$(dd))}</b></div><div class="bar"><i class="${used>75?'d':used>45?'w':'g'}" style="width:${(100-used).toFixed(1)}%"></i></div></div>`;
       if(N(a.target))m+=`<div class="meter"><div class="ml"><span>Objetivo de beneficio</span><b>${esc(pct(Math.max(0,s.targetPct)))} · ${esc(fmt$(s.profit))} / ${esc(fmt$(a.target))}</b></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,s.targetPct)).toFixed(1)}%"></i></div></div>`;
       if(N(a.daily)){const u=Math.min(100,Math.max(0,-s.todayPnl/N(a.daily)*100));m+=`<div class="meter"><div class="ml"><span>Pérdida diaria usada hoy</span><b>${esc(pct(u))}</b></div><div class="bar"><i class="${u>60?'d':'w'}" style="width:${u.toFixed(1)}%"></i></div></div>`}
-      m+=`<div class="stat"><span>Umbral de liquidación</span><b>${s.thr!=null?esc(fmt$(s.thr)):'—'}</b></div>`;
+      if(hasFloor(a)){const fi=floorInfo(a);m+=`<div class="stat"><span>Piso actual</span>${floorBadge(fi)}</div><div class="stat"><span>Margen hasta el piso</span><b class="${fi.margin<2*((planOf(a)?.stopRef??40)*2+(planOf(a)?.comm??N(a.comm)))?'wn':''}">${esc(fmt$(fi.margin))}</b></div><div class="stat"><span>Pérdida diaria disponible</span><b>${fi.dllAvail===Infinity?'sin límite':esc(fmt$(fi.dllAvail))}</b></div><div class="stat"><span>Riesgo máx. por operación</span><b>${esc(fmt$(fi.riskMax))}</b></div>${fi.toLock!=null?`<div class="stat"><span>Falta para bloquear el piso</span><b>${esc(fmt$(fi.toLock))}</b></div>`:''}`}else m+=`<div class="stat"><span>Umbral de liquidación</span><b>${s.thr!=null?esc(fmt$(s.thr)):'—'}</b></div>`;
       if(N(a.consist))m+=`<div class="stat"><span>Consistencia (mejor día)</span><b class="${s.consist>N(a.consist)?'wn':''}">${esc(pct(s.consist))} / máx. ${esc(a.consist)} %</b></div>`;
+      {const P=planOf(a);if(P){const ps=planState(a,P),lad=planSize(a,P,ps,P.stopRef),bl=ps.dayBlock.length||ps.weekBlock.length;m+=`<div class="stat"><span>Plan de hoy</span><b class="${bl?'dn':'up'}">${bl?'Bloqueado':esc(lad.q+' '+P.sym+' · colchón '+fmt$(ps.cushion))}</b></div>`}}
       if(effMaxC(a,s))m+=`<div class="stat"><span>Contratos permitidos</span><b>${effMaxC(a,s)} mini · ${effMaxC(a,s)*10} micro</b></div>`;
       if(N(a.minDays))m+=`<div class="stat"><span>Días operados</span><b>${s.days} / ${esc(a.minDays)}</b></div>`}
     let status='';if(fund&&s.room!=null&&s.room<=0)status='<span class="rc SL">Drawdown alcanzado</span>';else if(fund&&N(a.target)&&s.profit>=N(a.target))status='<span class="rc TP">Objetivo alcanzado</span>';
@@ -604,23 +638,98 @@ $('#accGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.edit)openAcc(accById(b.dataset.edit));
   if(b.dataset.delacc){const a=accById(b.dataset.delacc);confirmBox('¿Eliminar la cuenta '+a.name+'?','Sus operaciones registradas se conservan, pero quedarán sin cuenta asociada.',()=>del('accounts',a.id))}};
 let editAcc=null;
-const AF={name:'aName',kind:'aKind',mode:'aMode',broker:'aBroker',size:'aSize',comm:'aComm',riskPct:'aRisk',riskBase:'aBase',maxTrades:'aMaxT',firm:'aPreset',phase:'aPhase',target:'aTarget',dd:'aDD',ddType:'aDDT',stopAt:'aStop',daily:'aDaily',maxC:'aMaxC',consist:'aCons',minDays:'aMinD',notes:'aNotes'};
-const NUMF=['size','comm','riskPct','maxTrades','target','dd','stopAt','daily','maxC','consist','minDays'];
+const AF={name:'aName',kind:'aKind',mode:'aMode',broker:'aBroker',size:'aSize',comm:'aComm',riskPct:'aRisk',riskBase:'aBase',maxTrades:'aMaxT',firm:'aPreset',phase:'aPhase',target:'aTarget',dd:'aDD',ddType:'aDDT',stopAt:'aStop',daily:'aDaily',maxC:'aMaxC',consist:'aCons',minDays:'aMinD',notes:'aNotes',cfdLot:'aLot',spread:'aSpread'};
+const NUMF=['size','comm','riskPct','maxTrades','target','dd','stopAt','daily','maxC','consist','minDays','cfdLot','spread'];
+const PFIELDS=[['stopRef','Stop de referencia (pts)'],['tpRef','TP de referencia (pts)'],['maxStop','Stop máx. para más de 1 MNQ (pts)'],['c1','Colchón mínimo para operar normal ($)'],['c2','Colchón para 2 MNQ ($)'],['c3','Colchón para 3 MNQ, piso bloqueado ($)'],['tradesDay','Trades por día'],['tradesMax','Máximo de trades por día'],['dayLoss','Pérdida diaria interna ($)'],['dayLossCount','Pérdidas que bloquean el día'],['dayGainMax','Ganancia diaria máxima ($)'],['weekLoss','Pérdida semanal máxima ($)']];
+$('#aPlanGrid').innerHTML=PFIELDS.map(([k,l])=>`<div class="f"><label for="pl_${k}">${l}</label><input id="pl_${k}" type="number" step="any"></div>`).join('');
+const fillPlan=pl=>{const v={...PLAN_DEF,...(pl||{})};$('#aPlanOn').checked=!!(pl&&pl.on);for(const [k] of PFIELDS)$('#pl_'+k).value=v[k];$('#aPlanGrid').hidden=!$('#aPlanOn').checked};
+$('#aPlanOn').onchange=()=>{$('#aPlanGrid').hidden=!$('#aPlanOn').checked};
 $('#aPreset').innerHTML=Object.entries(FIRMS).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');
 function openAcc(a){editAcc=a||null;$('#accFT').textContent=a?'Editar cuenta':'Nueva cuenta';const d=a||{kind:'real',mode:'futuros',comm:0,riskPct:1,riskBase:'bal',maxTrades:2,firm:'custom',phase:'Evaluación',ddType:'trailing'};
-  for(const [k,id] of Object.entries(AF))$('#'+id).value=d[k]??'';$('#aFund').hidden=$('#aKind').value!=='fondeo';$('#ovAcc').hidden=false;$('#aName').focus()}
+  for(const [k,id] of Object.entries(AF))$('#'+id).value=d[k]??'';$('#aLot').value=d.cfdLot??1;$('#aSpread').value=d.spread??1.5;fillPlan(d.plan);$('#aFund').hidden=$('#aPlanF').hidden=$('#aKind').value!=='fondeo';$('#ovAcc').hidden=false;$('#aName').focus()}
 $('#accNew').onclick=()=>openAcc();
-$('#aKind').onchange=()=>{$('#aFund').hidden=$('#aKind').value!=='fondeo';if($('#aKind').value==='fondeo'){$('#aBase').value='dd';if(N($('#aRisk').value)<=2)$('#aRisk').value=20}};
+$('#aKind').onchange=()=>{$('#aFund').hidden=$('#aPlanF').hidden=$('#aKind').value!=='fondeo';if($('#aKind').value==='fondeo'){$('#aBase').value='dd';if(N($('#aRisk').value)<=2)$('#aRisk').value=20}};
 const phaseCons=()=>{const f=FIRMS[$('#aPreset').value];if(f&&f.fundedConsist!=null)$('#aCons').value=$('#aPhase').value==='Fondeada'?f.fundedConsist:f.consist};$('#aPhase').onchange=phaseCons;
-$('#aPreset').onchange=()=>{const f=FIRMS[$('#aPreset').value];if(!f||!f.size)return;if(f.notes&&!$('#aNotes').value)$('#aNotes').value=f.notes;setTimeout(phaseCons);for(const k of ['mode','size','target','dd','ddType','stopAt','daily','maxC','consist','minDays'])$('#'+AF[k]).value=f[k];if(!$('#aBroker').value)$('#aBroker').value=f.label.split(' ')[0]};
+$('#aPreset').onchange=()=>{const f=FIRMS[$('#aPreset').value];if(!f||!f.size)return;if(f.notes&&!$('#aNotes').value)$('#aNotes').value=f.notes;setTimeout(phaseCons);for(const k of ['mode','size','target','dd','ddType','stopAt','daily','maxC','consist','minDays','comm','maxTrades'])if(f[k]!=null)$('#'+AF[k]).value=f[k];if(f.plan)fillPlan({...PLAN_DEF,on:true});if(!$('#aBroker').value)$('#aBroker').value=f.label.split(' ')[0]};
 $('#accForm').onsubmit=async e=>{e.preventDefault();const o=editAcc?clone(editAcc):{createdAt:Date.now()};for(const [k,id] of Object.entries(AF)){const v=$('#'+id).value;o[k]=NUMF.includes(k)?N(v):v}
-  if(o.kind!=='fondeo'){for(const k of ['target','dd','stopAt','daily','maxC','consist','minDays'])o[k]=0}
+  if(o.kind!=='fondeo'){for(const k of ['target','dd','stopAt','daily','maxC','consist','minDays'])o[k]=0;delete o.plan}
+  else{const pl={...PLAN_DEF,...(o.plan||{}),on:$('#aPlanOn').checked};for(const [k] of PFIELDS)pl[k]=N($('#pl_'+k).value);o.plan=pl}
   await put('accounts',editAcc?editAcc.id:'a'+uid(),o);$('#ovAcc').hidden=true;toast('Cuenta guardada','ok')};
 // Los formularios solo se cierran con ✕ o Cancelar; un clic fuera solo cierra el visor de capturas.
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===o&&o.id==='ovLb'))o.hidden=true}));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ovLb').hidden){$('#ovLb').hidden=true;return}if(!$('#ovAcc').hidden||!$('#ovGen').hidden||!$('#ovLogin').hidden)return;closeDrawer()}});
 function confirmBox(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="acts"><button class="btn r" id="gOk">Confirmar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gOk').onclick=async()=>{$('#ovGen').hidden=true;await fn()}}
 function askNum(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="f"><input id="gIn" type="number" step="any" inputmode="decimal"></div><div class="acts"><button class="btn pri" id="gOk">Guardar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gIn').focus();$('#gOk').onclick=async()=>{const v=$('#gIn').value;if(v==='')return;$('#ovGen').hidden=true;await fn(N(v))}}
+
+/* ---------- Piso de drawdown EOD (cuentas de fondeo) ---------- */
+// Piso = mín(saldo de cierre máximo − DD, piso de bloqueo). El saldo de cierre máximo solo cambia al cierre de cada día, así que el piso nunca baja.
+function floorCalc(size,dd,lockFloor,closes){let mx=size;for(const c of closes)mx=Math.max(mx,c);const lf=N(lockFloor);const raw=mx-dd,floor=lf?Math.min(raw,lf):raw,status=lf&&raw>=lf?'bloqueado':'móvil';
+  return{maxClose:Math.round(mx*100)/100,floor:Math.round(floor*100)/100,status,lockAt:lf?lf+dd:null,toLock:status==='móvil'&&lf?Math.max(0,Math.round((lf+dd-mx)*100)/100):null}}
+const hasFloor=a=>a&&a.kind==='fondeo'&&a.ddType==='eod'&&N(a.dd)>0;
+function floorInfo(a){const today=nyDate(),size=N(a.size),days={};let dayPnl=0,bal=size;
+  for(const t of S.trades)if(t.acc===a.id&&closed(t)&&t.date){days[t.date]=(days[t.date]||0)+N(t.pnl);bal+=N(t.pnl);if(t.date===today)dayPnl+=N(t.pnl)}
+  const closes=[];let run=size;for(const d of Object.keys(days).sort()){if(d>=today)break;run+=days[d];closes.push(run)}
+  const f=floorCalc(size,N(a.dd),N(a.stopAt),closes),margin=bal-f.floor,dayLoss=Math.max(0,-dayPnl),dllAvail=N(a.daily)?Math.max(0,N(a.daily)-dayLoss):Infinity;
+  return{...f,bal,margin,dayLoss,dllAvail,riskMax:Math.max(0,Math.min(margin,dllAvail))}}
+const floorBadge=fi=>`<span class="flr"><i class="dotl ${fi.status==='bloqueado'?'blq':'mov'}"></i><b>${esc(fmt$(fi.floor))}</b><span class="badge ${fi.status==='bloqueado'?'g':'b'}">${fi.status==='bloqueado'?'Bloqueado':'Móvil'}</span></span>`;
+// Contratos máximos y stops hasta el piso para una operación planeada.
+function floorTrade(fi,perU,risk,cap){const cmax=perU>0?Math.max(0,Math.min(cap,Math.floor(fi.riskMax/perU))):0,stops=risk>0?Math.floor(fi.margin/risk):0,
+  level=risk>fi.margin||risk>fi.dllAvail?'rd':fi.margin<2*risk?'or':'ok';return{cmax,stops,level}}
+// Persistencia en Supabase: saldo de cierre máximo, piso y estado por cuenta (solo cuando cambian).
+const floorBusy=new Set();
+async function syncFloors(){if(!sb)return;for(const a of S.accounts){if(!hasFloor(a)||floorBusy.has(a.id))continue;const fi=floorInfo(a),old=a.floorState||{};
+  const notify=fi.status==='bloqueado'&&!old.lockNotified;
+  if(old.maxClose===fi.maxClose&&old.floor===fi.floor&&old.status===fi.status&&!notify)continue;
+  floorBusy.add(a.id);try{const c=clone(a);c.floorState={maxClose:fi.maxClose,floor:fi.floor,status:fi.status,updatedAt:new Date().toISOString(),lockNotified:!!(old.lockNotified||notify)};await put('accounts',a.id,c);
+    if(notify)toast(`${a.name}: piso bloqueado en ${fmt$(fi.floor)}`,'ok')}catch(_){}finally{floorBusy.delete(a.id)}}}
+
+/* ---------- Plan de riesgo de fondeo ---------- */
+const PLAN_DEF={name:'LucidFlex 25K',sym:'MNQ',tick:.25,stopRef:40,tpRef:100,maxStop:50,comm:1.5,c1:400,c2:700,c3:1500,tradesDay:1,tradesMax:2,dayLoss:330,dayLossCount:2,dayGainMax:450,weekLoss:600,redDays:3,redSessions:3,consistAlert:40,newsBefore:2,newsAfter:5,winStart:'09:30',winEnd:'11:00',flat:'11:30',cushionWithdraw:1500,kpiEvery:30,kpiExp:.3,kpiWr:35,kpiComp:90,kpiStreak:6,partialR:1,beR:1.5};
+const PCHECK=[['stopEntrada','Stop colocado desde la entrada',1],['stopFavor','Stop movido solo a favor',1],['promedio','Sin promediar en contra',0],['tamano','Tamaño según la escalera',1],['horario','Entrada dentro de la ventana 09:30–11:00 NY',1],['noticias','Sin posición en la ventana de noticias rojas',0],['gestion','Gestión: parcial a +1R y BE desde +1,5R',0],['limites','Sin operar tras un límite diario o semanal',1]];
+const planOf=a=>a&&a.kind==='fondeo'&&a.plan&&a.plan.on?{...PLAN_DEF,...a.plan}:null;
+const isBreach=t=>Object.entries(t.pchecks||{}).some(([k,v])=>v===false&&PCHECK.some(c=>c[0]===k&&c[2]));
+const bizPrev=d=>{const [y,m,dd]=d.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,dd));do{t.setUTCDate(t.getUTCDate()-1)}while([0,6].includes(t.getUTCDay()));return t.toISOString().slice(0,10)};
+const redEvents=date=>{const d=S.ff.find(x=>x.date===date);return d?(d.events||[]).filter(e=>impK(e.impact)==='alto'&&toMin(e.time)!=null):[]};
+function newsCheck(date,m,P){const ev=redEvents(date);if(m==null)return{inside:null,next:null,ev};const inside=ev.find(e=>m>=toMin(e.time)-P.newsBefore&&m<=toMin(e.time)+P.newsAfter)||null;const next=ev.filter(e=>toMin(e.time)>m).sort((x,y)=>toMin(x.time)-toMin(y.time))[0]||null;return{inside,next,ev}}
+function planState(a,P){const today=nyDate(),size=N(a.size),dd=N(a.dd),stopAt=N(a.stopAt);
+  const all=S.trades.filter(t=>t.acc===a.id),cl=all.filter(closed),days={};for(const t of cl)if(t.date)days[t.date]=(days[t.date]||0)+N(t.pnl);
+  let bal=size,pk=size;for(const d of Object.keys(days).filter(d=>d<today).sort()){bal+=days[d];pk=Math.max(pk,bal)}
+  let floor=a.ddType==='static'?size-dd:pk-dd;if(stopAt&&a.ddType!=='static')floor=Math.min(floor,stopAt);
+  const locked=!!stopAt&&a.ddType!=='static'&&floor>=stopAt,cushion=bal-floor;
+  const td=all.filter(t=>t.date===today),tdc=td.filter(closed),dayPnl=tdc.reduce((x,t)=>x+N(t.pnl),0),dayLosses=tdc.filter(t=>N(t.pnl)<0).length,margin=bal+dayPnl-floor,dllAvail=N(a.daily)?Math.max(0,N(a.daily)-Math.max(0,-dayPnl)):Infinity,marginLeft=Math.max(0,Math.min(margin,dllAvail));
+  const ws=pKey(today,'w'),weekPnl=cl.filter(t=>t.date>=ws&&t.date<=today).reduce((x,t)=>x+N(t.pnl),0);
+  const dl=Object.keys(days).sort();let redForced=false,redInfo='';
+  for(let i=dl.length-1;i>=P.redDays-1;i--){let ok=true;for(let j=0;j<P.redDays;j++)if(!(days[dl[i-j]]<0)){ok=false;break}
+    if(ok){const after=dl.slice(i+1).filter(d=>d<today).length;if(after<P.redSessions){redForced=true;redInfo=`${P.redDays} días rojos seguidos (hasta el ${dl[i]}): 1 MNQ durante ${P.redSessions-after} sesión(es) más`}break}}
+  const prev=bizPrev(today),rPrev=all.some(t=>t.date===prev&&isBreach(t)),rWeek=all.filter(t=>t.date>=ws&&t.date<=today&&isBreach(t)).length;
+  const last=cl.slice().sort(cmpT).slice(-P.kpiEvery),rs=last.filter(t=>N(t.risk)>0).map(t=>N(t.pnl)/N(t.risk)),st=stats(last);
+  const ev=last.filter(t=>t.pchecks&&Object.values(t.pchecks).some(v=>v===true||v===false)),comp=ev.length?ev.filter(t=>!Object.values(t.pchecks).some(v=>v===false)).length/ev.length*100:NaN;
+  const expR=rs.length?rs.reduce((x,y)=>x+y,0)/rs.length:NaN;
+  const kpi={n:last.length,expR,wr:st.wr,comp,streak:st.bl,ok:last.length>=P.kpiEvery&&expR>P.kpiExp&&st.wr>=P.kpiWr&&comp>=P.kpiComp&&st.bl<=P.kpiStreak,neg:last.length>=P.kpiEvery&&expR<0};
+  const maxT=cushion<P.c1?1:P.tradesMax,dayBlock=[],weekBlock=[];
+  if(-dayPnl>=P.dayLoss)dayBlock.push(`pérdida del día ${fmt$(dayPnl)} (límite ${fmt$(P.dayLoss)})`);
+  if(dayLosses>=P.dayLossCount)dayBlock.push(`${dayLosses} pérdidas hoy (límite ${P.dayLossCount})`);
+  if(dayPnl>=P.dayGainMax)dayBlock.push(`ganancia del día ${fmt$(dayPnl)} alcanzó el tope de ${fmt$(P.dayGainMax)}`);
+  if(td.length>=maxT)dayBlock.push(`${td.length} trade(s) hoy (máximo ${maxT})`);
+  if(rPrev)dayBlock.push(`hubo una ruptura el ${longDate(prev)}: hoy no se opera`);
+  if(-weekPnl>=P.weekLoss)weekBlock.push(`pérdida semanal ${fmt$(weekPnl)} (límite ${fmt$(P.weekLoss)})`);
+  if(rWeek>=2)weekBlock.push(`${rWeek} rupturas esta semana`);
+  const vals=Object.values(days),best=Math.max(0,...vals),profit=vals.reduce((x,y)=>x+y,0),reqTotal=Math.max(N(a.target),best/((N(a.consist)||P.consistAlert)/100));
+  return{today,bal,floor,locked,cushion,margin,marginLeft,dayPnl,dayLosses,dayTrades:td.length,maxT,weekPnl,redForced,redInfo,rPrev,rWeek,kpi,dayBlock,weekBlock,best,profit,reqTotal}}
+function planSize(a,P,ps,slPts){let q,why;
+  if(ps.locked&&ps.cushion>=P.c3&&ps.kpi.ok){q=3;why=`piso bloqueado, colchón ${fmt$(ps.cushion)} y KPIs cumplidos`}
+  else if(ps.cushion>=P.c2){q=2;why=`colchón ${fmt$(ps.cushion)} ≥ ${fmt$(P.c2)}`}
+  else if(ps.cushion>=P.c1){q=1;why=`colchón ${fmt$(ps.cushion)} entre ${fmt$(P.c1)} y ${fmt$(P.c2)}`}
+  else{q=1;why=`colchón ${fmt$(ps.cushion)} < ${fmt$(P.c1)}: 1 trade al día y solo A+`}
+  const lim=[];if(slPts>P.maxStop&&q>1){q=1;lim.push(`stop de ${fx(slPts,1)} pts > ${P.maxStop}`)}
+  if(ps.redForced&&q>1){q=1;lim.push('racha de días rojos')}
+  if(ps.kpi.neg&&q>1){q=1;lim.push('expectativa negativa en los últimos trades')}
+  const mc=effMaxC(a,{profit:ps.profit})*(MICRO[P.sym]||1);if(mc&&q>mc){q=mc;lim.push('límite de contratos de la firma')}
+  return{q,why,lim}}
+function missingFields(t,P){const m=[];if(!t.time)m.push('hora');if(!t.setup)m.push('setup');if(t.dir!=='long'&&t.dir!=='short')m.push('dirección');if(!N(t.qty))m.push('contratos');if(!N(t.slPts))m.push('stop');
+  if(t.mae==null||t.mae==='')m.push('MAE');if(t.mfe==null||t.mfe==='')m.push('MFE');if(!closed(t))m.push('resultado');if(!(t.shots||[]).length)m.push('captura');
+  if(PCHECK.some(([k])=>t.pchecks?.[k]!==true&&t.pchecks?.[k]!==false))m.push('cumplimiento');return m}
+function dayVsCap(t){const same=S.trades.filter(x=>x.acc===t.acc&&x.date===t.date&&closed(x)&&((x.time||'')+x.id)<=((t.time||'')+t.id));return same.reduce((s,x)=>s+N(x.pnl),0)}
 
 /* ---------- Detalle de cuenta ---------- */
 let AEQ=[],ABARS=[];S.gran='d';
@@ -648,16 +757,28 @@ function renderAccView(){if(!S.accView){try{S.accView=localStorage.getItem('herm
     if(tgt)right+=meter('Avance al objetivo',`${esc(pct(Math.max(0,s.targetPct)))} · faltan ${esc(fmt$(rem))}`,s.targetPct);
     if(N(a.daily)){const u=-Math.min(0,s.todayPnl)/N(a.daily)*100;right+=meter('Pérdida diaria usada hoy',`${esc(pct(u))} · quedan ${esc(fmt$(s.dailyRoom))}`,u,u>60?'d':'w')}
     let trail='—';if(a.ddType==='static')trail=`Estático en ${fmt$(s.thr)}`;else if(N(a.stopAt)&&s.thr>=N(a.stopAt))trail=`Bloqueado en ${fmt$(a.stopAt)}`;else if(N(a.stopAt)){const lockAt=N(a.stopAt)+dd,ref=a.ddType==='eod'?s.eod:s.pk;trail=`Activo · se bloquea al cerrar sobre ${fmt$(lockAt)} (faltan ${fmt$(Math.max(0,lockAt-ref))})`}else trail='Activo (sin tope)';
-    right+=statRow('Umbral de liquidación',esc(s.thr!=null?fmt$(s.thr):'—'))+statRow('Trailing',esc(trail));
+    if(hasFloor(a)){const fi=floorInfo(a),sz=N(a.size),prog=fi.lockAt?Math.min(100,Math.max(0,(fi.maxClose-sz)/(fi.lockAt-sz)*100)):100;right+=`<div class="stat"><span>Piso actual</span>${floorBadge(fi)}</div>`+statRow('Saldo de cierre máximo',esc(fmt$(fi.maxClose,2)))+statRow('Margen hasta el piso',esc(fmt$(fi.margin,2)))+statRow('Pérdida diaria disponible',fi.dllAvail===Infinity?'sin límite':esc(fmt$(fi.dllAvail,2)))+statRow('Riesgo máx. por operación',esc(fmt$(fi.riskMax,2)))+(fi.status==='móvil'&&fi.lockAt?meter('Camino al bloqueo del piso',`faltan ${esc(fmt$(fi.toLock))} (cierre de ${esc(fmt$(fi.lockAt))})`,prog):statRow('Estado del piso',`bloqueado en ${esc(fmt$(fi.floor))}`,'up'))}else right+=statRow('Umbral de liquidación',esc(s.thr!=null?fmt$(s.thr):'—'))+statRow('Trailing',esc(trail));
     if(N(a.consist)){const need=s.best>0?s.best/(N(a.consist)/100):0,ok=!(s.consist>N(a.consist));right+=statRow('Consistencia',esc(s.profit>0?`mejor día ${pct(s.consist)} (máx. ${a.consist} %)`+(ok?'':` · necesitas ${fmt$(need)} de beneficio total`):`máx. ${a.consist} % del beneficio en un día`),ok?'':'wn')}
     if(N(a.minDays))right+=statRow('Días operados',`${s.days} / ${esc(a.minDays)}`,s.days>=N(a.minDays)?'up':'');
     const mc=effMaxC(a,s);if(mc)right+=statRow('Contratos permitidos',`${mc} mini · ${mc*10} micro`);
     if(st.avgL>0&&room>0)right+=statRow('Margen en pérdidas promedio',`${Math.floor(room/st.avgL)} pérdidas de ${esc(fmt$(st.avgL))}`,room/st.avgL<3?'dn':'');
     if(tgt&&rem>0&&s.days&&s.profit>0)right+=statRow('Proyección',`~${Math.ceil(rem/(s.profit/s.days))} días operativos al ritmo actual`);
-    right+=statRow('Riesgo sugerido por trade',`${esc(fmt$(sugg))} (${esc(a.riskPct)} % ${a.riskBase==='dd'?'del DD disponible':'del balance'})`);
+    {const P=planOf(a);if(P){const ps=planState(a,P),lad=planSize(a,P,ps,P.stopRef);right+=statRow('Tamaño según el plan',`${esc(lad.q+' '+P.sym)} · riesgo ~${esc(fmt$(lad.q*(P.stopRef*2+P.comm)))} con stop de ${P.stopRef} pts`)}else right+=statRow('Riesgo sugerido por trade',`${esc(fmt$(sugg))} (${esc(a.riskPct)} % ${a.riskBase==='dd'?'del DD disponible':'del balance'})`)}
   }else{const mo=cl.filter(t=>t.date&&t.date.startsWith(today.slice(0,7))).reduce((x,t)=>x+N(t.pnl),0);
     right+=statRow('Balance inicial',esc(fmt$(size,2)))+statRow('Rendimiento total',esc(pct(s.profit/(size||1)*100,2)),s.profit>=0?'up':'dn')+statRow('P&L del mes',esc(sg$(mo,2)),mo>=0?'up':'dn')+statRow('Drawdown máximo',esc(st.mdd?'−'+fmt$(st.mdd,2):'$0'),'dn')+statRow('Riesgo sugerido por trade',`${esc(fmt$(sugg,2))} (${esc(a.riskPct)} % del balance)`)}
   $('#avHead').innerHTML=`<div class="avh"><div>${left}</div><div>${right}</div></div>`;
+  {const P=planOf(a),box=$('#avPlan');box.hidden=!P;if(P){const ps=planState(a,P),lad=planSize(a,P,ps,P.stopRef),k=ps.kpi,blk=[...ps.dayBlock.map(x=>'Día: '+x),...ps.weekBlock.map(x=>'Semana: '+x)];
+    const st=blk.length?`<div class="pstate ko">No operar · ${esc(blk.join(' · '))}</div>`:ps.redForced||ps.cushion<P.c1?`<div class="pstate wa">Operable con restricciones · ${esc(ps.redForced?ps.redInfo:'colchón bajo: 1 trade y solo A+')}</div>`:`<div class="pstate ok">Operable hoy · ${esc(lad.q+' '+P.sym)} con stop de ${P.stopRef} pts (riesgo ~${esc(fmt$(lad.q*(P.stopRef*2+P.comm)))})</div>`;
+    const kv=(l,v,ok)=>statRow(l,v,ok==null?'':ok?'up':'dn');const wd=ps.locked?ps.bal-(ps.floor+P.cushionWithdraw):null,consOk=!(ps.profit>0&&ps.best/ps.profit*100>(N(a.consist)||P.consistAlert));
+    box.innerHTML=`<div class="ch"><h3>Plan de riesgo · ${esc(P.name)}</h3><span class="note">piso ${esc(fmt$(ps.floor))}${ps.locked?' (bloqueado)':''}</span></div>${st}
+    <div class="minik"><div class="kpi"><span>Colchón (cierre anterior − piso)</span><b>${esc(fmt$(ps.cushion))}</b></div><div class="kpi"><span>Riesgo máx. por operación</span><b>${esc(fmt$(ps.marginLeft))}</b><small>mín. margen hasta el piso y pérdida diaria disponible</small></div><div class="kpi"><span>Tamaño hoy</span><b>${esc(lad.q+' '+P.sym)}</b><small>${esc(lad.lim.length?'limitado: '+lad.lim.join(', '):lad.why)}</small></div><div class="kpi"><span>Trades hoy</span><b class="${ps.dayTrades>=ps.maxT?'dn':''}">${ps.dayTrades} / ${P.tradesDay} (máx. ${ps.maxT})</b></div><div class="kpi"><span>P&amp;L del día</span><b class="${ps.dayPnl>=0?'up':'dn'}">${esc(sg$(ps.dayPnl))}</b><small>límites −${esc(fmt$(P.dayLoss))} / +${esc(fmt$(P.dayGainMax))}</small></div><div class="kpi"><span>P&amp;L de la semana</span><b class="${ps.weekPnl>=0?'up':'dn'}">${esc(sg$(ps.weekPnl))}</b><small>límite −${esc(fmt$(P.weekLoss))}</small></div></div>
+    <div class="grid2" style="margin:0"><div>
+      <h4 style="margin-top:4px">Escalera de tamaño</h4>${statRow(`Colchón ≥ ${fmt$(P.c2)}`,'2 '+P.sym)}${statRow(`${fmt$(P.c1)} – ${fmt$(P.c2-1)}`,'1 '+P.sym)}${statRow(`< ${fmt$(P.c1)}`,'1 '+P.sym+', 1 trade, solo A+')}${statRow(`Piso bloqueado, colchón ≥ ${fmt$(P.c3)} y KPIs`,'3 '+P.sym)}${statRow(`Stop > ${P.maxStop} pts`,'1 '+P.sym+' o no operar')}
+      <h4>Consistencia y retiros</h4>${kv('Ganancia total requerida',esc(fmt$(ps.reqTotal))+` (máx. entre ${fmt$(a.target)} y mejor día / ${N(a.consist)||P.consistAlert} %)`)}${kv('Mejor día / ganancia del ciclo',esc(fmt$(ps.best))+' / '+esc(fmt$(ps.profit)),consOk)}${kv('Retiro disponible',ps.locked?esc(fmt$(Math.max(0,wd)))+` manteniendo ${fmt$(P.cushionWithdraw)} sobre el piso`:'piso aún no bloqueado',ps.locked?wd>0&&consOk:null)}<p class="note">Tope por retiro y punto de bloqueo: verificar en el portal de Lucid.</p>
+    </div><div>
+      <h4 style="margin-top:4px">KPIs del plan (últimos ${P.kpiEvery} trades)</h4>${kv('Trades evaluados',`${k.n} / ${P.kpiEvery}`,k.n>=P.kpiEvery)}${kv('Expectativa neta',Number.isFinite(k.expR)?esc(fx(k.expR,2))+` R (> ${fx(P.kpiExp,1)})`:'sin riesgo registrado',Number.isFinite(k.expR)?k.expR>P.kpiExp:null)}${kv('Win rate',esc(pct(k.wr))+` (≥ ${P.kpiWr} %)`,Number.isFinite(k.wr)?k.wr>=P.kpiWr:null)}${kv('Cumplimiento',Number.isFinite(k.comp)?esc(pct(k.comp))+` (≥ ${P.kpiComp} %)`:'sin evaluar',Number.isFinite(k.comp)?k.comp>=P.kpiComp:null)}${kv('Racha perdedora máx.',`${k.streak} (≤ ${P.kpiStreak})`,k.streak<=P.kpiStreak)}${kv('Habilita 3 '+P.sym,k.ok?'Sí':'No',k.ok)}${k.neg?'<p class="note dn">Expectativa negativa: vuelve a 1 MNQ y revisa la estrategia.</p>':''}
+      <h4>Disciplina</h4>${kv('Rupturas esta semana',String(ps.rWeek)+' (2 = semana bloqueada)',ps.rWeek===0)}${kv('Racha de días rojos',ps.redForced?esc(ps.redInfo):'sin restricción',!ps.redForced)}
+    </div></div>`}}
   // Abiertas
   const oRisk=open.reduce((x,t)=>x+N(t.risk),0);$('#avOpenN').textContent=open.length?`${open.length} abierta${open.length>1?'s':''} · riesgo total ${fmt$(oRisk)}`:'';
   $('#avOpen').innerHTML=open.length?open.map(tradeLine).join(''):'<p class="note">No hay operaciones abiertas.</p>';
@@ -695,44 +816,114 @@ $('#cSet').innerHTML=SETUPS.map(s=>`<option>${esc(s)}</option>`).join('');
 function fillAccSelects(){const opts=S.accounts.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
   const f=$('#accF'),fv=S.acc;f.innerHTML=`<option value="all">Todas las cuentas</option>`+opts;f.value=S.accounts.some(a=>a.id===fv)?fv:'all';S.acc=f.value;
   const c=$('#cAcc'),cv=c.value;c.innerHTML=opts||'<option value="">Crea una cuenta primero</option>';if(S.accounts.some(a=>a.id===cv))c.value=cv;if(c.value!==lastCalcAcc)onAccChange()}
-function onAccChange(){const a=accById($('#cAcc').value);lastCalcAcc=$('#cAcc').value;if(!a){calc();return}
-  const list=INST[a.mode==='cfd'?'cfd':'futuros'];$('#cInst').innerHTML=list.map(([k,n])=>`<option value="${k}">${k} · ${esc(n)}</option>`).join('');
-  $('#cVal').value=a.riskPct??1;$('#cBase').value=a.riskBase||'bal';$('#cCom').value=a.comm??0;$('#cSpW').hidden=a.mode!=='cfd';$('#cBaseW').hidden=S.mode!=='pct';onInst()}
-function onInst(){const a=accById($('#cAcc').value);if(!a)return;const it=INST[a.mode==='cfd'?'cfd':'futuros'].find(x=>x[0]===$('#cInst').value);$('#cPv').value=it?it[2]:1;
+/* ---------- Riesgo por porcentaje para cuentas reales ---------- */
+const RINST=[['MNQ','Micro Nasdaq-100 (futuro)',2,0],['NQ','E-mini Nasdaq-100 (futuro)',20,0],['NAS100','Nasdaq 100 (CFD)',null,1]];
+const REF_BAL=[200,500,1000,2500,5000,10000,25000,50000],REF_PCT=[.5,1,1.5,2];
+// Tamaño permitido: hacia abajo, entero en futuros y a 0,01 en CFD.
+function realSize(allowed,perU,cfd){if(!(perU>0)||!(allowed>0))return 0;const x=allowed/perU;return cfd?Math.floor(x*100+1e-9)/100:Math.floor(x+1e-9)}
+function realCalc(o){const {bal,pct,stop,tgt,pv,sp,com,cfd,mt,man}=o,allowed=bal*pct/100,eff=stop+(cfd?sp:0),perU=eff*pv+(cfd?0:com),calcQ=realSize(allowed,perU,cfd),q=man>0?man:calcQ,
+  risk=q*perU,rPct=bal?risk/bal*100:0,gain=q*(tgt-(cfd?sp:0))*pv-(cfd?0:q*com),R=eff?tgt/eff:NaN,pvMin=pv*(cfd?.01:1),perMin=eff*pvMin+(cfd?0:com),
+  stopMax=(allowed-(cfd?0:com))/pvMin-(cfd?sp:0),balMin=pct?perMin/(pct/100):NaN;return{allowed,eff,perU,calcQ,q,risk,rPct,gain,R,stopMax,balMin,dayMax:risk*mt,pvMin,perMin}}
+function calcReal(a,s,out,ck,done){const inst=$('#cInst').value,cfd=inst==='NAS100',unitS=cfd?'lote':'contrato';
+  const o={bal:N($('#cBal').value),pct:N($('#cPct').value),stop:N($('#cSlP').value),tgt:N($('#cTpP').value),pv:N($('#cPv').value)||(cfd?1:2),sp:cfd?N($('#cSp').value):0,com:cfd?0:N($('#cCom').value),cfd,mt:N($('#cMaxT').value)||1,man:N($('#cQty').value)};
+  $$('#cPctQ .chip').forEach(b=>b.classList.toggle('on',N(b.dataset.v)===o.pct));
+  const r=realCalc(o),qs=q=>cfd?fx(q,2):String(q),over=o.man>0&&o.man>r.calcQ;$('#cQty').placeholder=qs(r.calcQ);
+  out(qs(r.q),r.q===1?`${unitS} de ${inst}`:`${unitS}s de ${inst}`);
+  const card=(l,v,sub,cls)=>`<div class="kpi${cls==='alert'?' alert':''}"><span>${l}</span><b class="${cls&&cls!=='alert'?cls:''}">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  $('#rReal').innerHTML=[card('Riesgo permitido',esc(fmt$(r.allowed,2)),`${esc(pct(o.pct,1))} de ${esc(fmt$(o.bal,2))}`),
+    card('Tamaño',esc(qs(r.q))+' '+(cfd?'lotes':'contr.'),over?`calculado: ${esc(qs(r.calcQ))}`:`mínimo ${cfd?'0,01 lote':'1 contrato'}`),
+    card('Riesgo real',esc(fmt$(r.risk,2)),`${esc(pct(r.rPct,2))} del saldo`,over||o.pct>2?'alert':''),
+    card('Ganancia potencial',esc(fmt$(r.gain,2)),`objetivo ${esc(fx(o.tgt,1))} pts${cfd&&o.sp?' − spread':''}`,'up'),
+    card('Relación R',Number.isFinite(r.R)?'1 : '+esc(fx(r.R,2)):'—',`stop efectivo ${esc(fx(r.eff,2))} pts`),
+    card('Pérdida diaria máxima',esc(fmt$(r.dayMax,2)),`riesgo real × ${esc(o.mt)} trades`),
+    card(`Stop máx. para 1 ${cfd?'unidad (0,01 lote)':'contrato'}`,r.stopMax>0?esc(fx(r.stopMax,1))+' pts':'—','con este % y saldo'),
+    card(`Saldo mín. para 1 ${cfd?'unidad':'contrato'}`,Number.isFinite(r.balMin)?esc(fmt$(r.balMin,2)):'—',`con stop de ${esc(fx(o.stop,1))} pts`)].join('');
+  if(o.pct>2)ck.push(['ko','Excede el riesgo máximo del plan de trading (2 %).']);
+  if(r.calcQ===0&&!(o.man>0))ck.push(['wa',`El saldo no alcanza para 1 ${cfd?'unidad (0,01 lote)':'contrato'} con este stop. Stop máximo permitido: ${r.stopMax>0?fx(r.stopMax,1)+' pts':'ninguno'} · saldo mínimo necesario: ${fmt$(r.balMin,2)}.`]);
+  if(over)ck.push(['ko',`Tamaño manual de ${qs(o.man)} mayor al calculado (${qs(r.calcQ)}): arriesgarías ${fmt$(r.risk,2)}, el ${pct(r.rPct,2)} del saldo.`]);
+  if(r.q>0&&!over&&o.pct<=2)ck.push(['ok',`Riesgo real de ${fmt$(r.risk,2)} (${pct(r.rPct,2)}) dentro del ${pct(o.pct,1)} permitido.`]);
+  if(Number.isFinite(r.R))ck.push([r.R>=2?'ok':'wa',`Relación R de ${fx(r.R,2)}${r.R>=2?'':' por debajo de 2'}.`]);
+  if(Math.abs(o.bal-s.bal)>.005)ck.push(['wa',`Saldo editado a mano (${fmt$(o.bal,2)}); el registrado en la cuenta es ${fmt$(s.bal,2)}.`]);
+  const nt=s.tradesToday;ck.push([nt<o.mt?'ok':'ko',`Trades hoy: ${nt} de ${o.mt}.`]);
+  const m=toMin($('#cTime').value);if(m!=null)ck.push([m>=570&&m<=660?'ok':'wa',m>=570&&m<=660?'Dentro de la ventana de entradas 09:30–11:00 NY.':'Fuera de la ventana de entradas 09:30–11:00 NY.']);
+  // Tabla de referencia
+  const bals=[...REF_BAL];const cur=Math.round(o.bal*100)/100;if(cur>0&&!bals.includes(cur))bals.push(cur);bals.sort((x,y)=>x-y);
+  $('#rTbl').innerHTML=bals.map(b=>`<tr class="${b===cur?'cur':''}"><td class="num">${esc(fmt$(b,b%1?2:0))}${b===cur?' · saldo actual':''}</td>${REF_PCT.map(pp=>{const z=realSize(b*pp/100,r.perU,cfd);return`<td class="n num ${z?'':'mut'}">${esc(qs(z))}</td>`}).join('')}</tr>`).join('');
+  $('#rTblN').textContent=`${inst} · stop ${fx(o.stop,1)} pts${cfd?` + spread ${fx(o.sp,1)}`:''} · riesgo por ${cfd?'lote':'contrato'} ${fmt$(r.perU,2)}`;
+  // Registro
+  const en=N($('#cEn').value),lg=S.dir==='long';
+  if(r.q>0)CALC={acc:a.id,sym:inst,dir:S.dir,qty:r.q,pv:o.pv,entry:en||null,sl:en?(lg?en-o.stop:en+o.stop):null,tp:en?(lg?en+o.tgt:en-o.tgt):null,slPts:r.eff,stopPts:o.stop,tpPts:o.tgt,risk:Math.round(r.risk*100)/100,reward:Math.round(r.gain*100)/100,rr:Number.isFinite(r.R)?r.R:null,comm:cfd?0:r.q*o.com,spread:cfd?o.sp:0,commPerUnit:cfd?0:o.com,riskPct:o.pct,riskPctReal:Math.round(r.rPct*100)/100,balanceAtEntry:o.bal,mode:'real',blocked:o.pct>2||over};
+  done()}
+function syncMode(){$$('#cMode button').forEach(x=>x.classList.toggle('on',x.dataset.m===S.mode));$('#cValL').textContent=S.mode==='pct'?'Riesgo (%)':'Riesgo (USD)';$('#cVal').closest('.f').hidden=S.mode==='plan';$('#cBaseW').hidden=S.mode!=='pct';const rm=S.mode==='real';$('#cMode').closest('.frow').hidden=rm;$('#rmW').hidden=!rm;$('#cSl').closest('.f').hidden=rm;$('#cTp').closest('.f').hidden=rm;$('#cEnL').textContent=rm?'Entrada (opcional)':'Entrada';$('#rReal').hidden=!rm;$('#rRealN').hidden=!rm;$('#rStd').hidden=rm;$('#rTblC').hidden=!rm;if(!rm){$('#cCom').closest('.f').hidden=false}}
+function onAccChange(){const a=accById($('#cAcc').value);lastCalcAcc=$('#cAcc').value;if(!a){calc();return}const P=planOf(a);$('#cModePlan').hidden=!P;if(P)S.mode='plan';else if(a.kind==='real')S.mode='real';else if(S.mode==='plan'||S.mode==='real')S.mode='pct';
+  const list=a.kind==='real'?RINST:INST[a.mode==='cfd'?'cfd':'futuros'];$('#cInst').innerHTML=list.map(([k,n])=>`<option value="${k}">${k} · ${esc(n)}</option>`).join('');
+  if(a.kind==='real'){$('#cInst').value=a.mode==='cfd'?'NAS100':'MNQ';$('#cBal').value=Math.round(accStats(a).bal*100)/100;$('#cPct').value=1;$('#cSlP').value=40;$('#cTpP').value=100;$('#cMaxT').value=a.maxTrades||2;$('#cSp').value=a.spread??1.5;$('#cQty').value=''}
+  $('#cVal').value=a.riskPct??1;$('#cBase').value=a.riskBase||'bal';$('#cCom').value=a.comm??0;$('#cSpW').hidden=a.kind==='real'?$('#cInst').value!=='NAS100':a.mode!=='cfd';if(P){if([...$('#cInst').options].some(o=>o.value===P.sym))$('#cInst').value=P.sym;}syncMode();onInst();if(P)$('#cCom').value=P.comm;calc()}
+function onInst(){const a=accById($('#cAcc').value);if(!a)return;if(a.kind==='real'){const it=RINST.find(x=>x[0]===$('#cInst').value)||RINST[0],cfd=!!it[3];$('#cPv').value=cfd?(N(a.cfdLot)||1):it[2];$('#cSpW').hidden=!cfd;$('#cCom').closest('.f').hidden=cfd;if(cfd&&$('#cSp').value==='')$('#cSp').value=a.spread??1.5;if(!cfd)$('#cCom').value=a.comm??0;$('#cPvNote').textContent=cfd?`NAS100: valor de 1 lote = ${fx(N(a.cfdLot)||1,2)} USD por punto (se configura por cuenta). Mínimo 0,01 lote.`:`${it[0]}: ${it[2]} USD por punto por contrato.`;calc();return}const it=INST[a.mode==='cfd'?'cfd':'futuros'].find(x=>x[0]===$('#cInst').value);$('#cPv').value=it?it[2]:1;
   $('#cPvNote').textContent=a.mode==='cfd'?'En CFD el valor por punto de 1 lote depende del bróker (NAS100 suele ser 1 USD; algunos usan 10). Ajústalo si tu bróker difiere.':`${it?it[0]:''}: ${it?it[2]:''} USD por punto por contrato.`;calc()}
-$('#cAcc').onchange=onAccChange;$('#cInst').onchange=onInst;
+$('#cAcc').onchange=onAccChange;$('#cPctQ').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('#cPct').value=b.dataset.v;calc()};$('#cInst').onchange=onInst;
 $('#cDir').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.d;$$('#cDir button').forEach(x=>x.classList.toggle('on',x===b));calc()};
-$('#cMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;$$('#cMode button').forEach(x=>x.classList.toggle('on',x===b));$('#cValL').textContent=S.mode==='pct'?'Riesgo (%)':'Riesgo (USD)';$('#cBaseW').hidden=S.mode!=='pct';calc()};
-['cEn','cSl','cTp','cVal','cPv','cCom','cSp','cQty','cBase','cTime'].forEach(id=>$('#'+id).addEventListener('input',calc));
+$('#cMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.hidden)return;S.mode=b.dataset.m;syncMode();calc()};
+['cEn','cSl','cTp','cVal','cPv','cCom','cSp','cQty','cBase','cTime','cDate','cBal','cPct','cSlP','cTpP','cMaxT'].forEach(id=>$('#'+id).addEventListener('input',calc));
 function calc(){const a=accById($('#cAcc').value),out=(q,u)=>{$('#rQ').textContent=q;$('#rU').textContent=u};CALC=null;
-  const ck=[];const done=()=>{$('#rChk').innerHTML=ck.map(([c,t])=>`<li class="${c}"><i>${c==='ok'?'✓':c==='wa'?'!':'✕'}</i><span>${esc(t)}</span></li>`).join('');$('#rSave').disabled=!CALC};
+  const ck=[];$('#rMgmt').hidden=true;$('#rFloor').hidden=true;const done=()=>{$('#rChk').innerHTML=ck.map(([c,t])=>`<li class="${c}"><i>${c==='ok'?'✓':c==='wa'?'!':'✕'}</i><span>${esc(t)}</span></li>`).join('');const b=$('#rSave');b.disabled=!CALC;const blk=CALC&&CALC.blocked;b.textContent=blk?'Registrar igualmente (fuera del plan)':'Registrar entrada';b.classList.toggle('pri',!blk);b.classList.toggle('r',!!blk)};
   if(!a){out('—','Crea una cuenta para calcular');['rRisk','rRew','rRR','rBud'].forEach(i=>$('#'+i).textContent='—');done();return}
-  const s=accStats(a),cfd=a.mode==='cfd',en=N($('#cEn').value),sl=N($('#cSl').value),tp=N($('#cTp').value),pv=N($('#cPv').value)||1,com=N($('#cCom').value),sp=cfd?N($('#cSp').value):0,val=N($('#cVal').value);
+  if(a.kind==='real'&&S.mode==='real'){calcReal(a,accStats(a),out,ck,done);return}
+  const P=planOf(a),pm=!!P&&S.mode==='plan',ps=P?planState(a,P):null;const s=accStats(a),cfd=a.mode==='cfd',en=N($('#cEn').value);let sl=N($('#cSl').value),tp=N($('#cTp').value);const lg=S.dir==='long';$('#cSl').placeholder=pm&&en?String(lg?en-P.stopRef:en+P.stopRef):'21410.25';$('#cTp').placeholder=pm&&en?String(lg?en+P.tpRef:en-P.tpRef):'21550.25';if(pm&&en){if(!sl)sl=lg?en-P.stopRef:en+P.stopRef;if(!tp)tp=lg?en+P.tpRef:en-P.tpRef}const pv=N($('#cPv').value)||1,com=N($('#cCom').value),sp=cfd?N($('#cSp').value):0,val=N($('#cVal').value);
   const base=S.mode==='pct'?($('#cBase').value==='dd'&&s.room!=null?s.room:s.bal):0,bud=S.mode==='pct'?base*val/100:val;
-  $('#rBud').textContent=fmt$(bud,2);$('#rBudN').textContent=S.mode==='pct'?`${pct(val,1)} de ${$('#cBase').value==='dd'&&s.room!=null?'DD disponible':'balance'} (${fmt$(base)})`:'monto fijo';
-  if(!en||!sl){out('—','Completa entrada y stop');['rRisk','rRew','rRR'].forEach(i=>$('#'+i).textContent='—');done();return}
+  if(pm){$('#rBud').textContent='Escalera';$('#rBudN').textContent=`colchón ${fmt$(ps.cushion)} · riesgo máx. ${fmt$(ps.marginLeft)}`}else{$('#rBud').textContent=fmt$(bud,2);$('#rBudN').textContent=S.mode==='pct'?`${pct(val,1)} de ${$('#cBase').value==='dd'&&s.room!=null?'DD disponible':'balance'} (${fmt$(base)})`:'monto fijo'}
+  if(!en||!sl){out('—',pm?'Escribe el precio de entrada (stop y TP se proponen solos)':'Completa entrada y stop');['rRisk','rRew','rRR'].forEach(i=>$('#'+i).textContent='—');done();return}
   const long=S.dir==='long';if(long?sl>=en:sl<=en)ck.push(['ko',`El stop debe estar ${long?'por debajo':'por encima'} de la entrada en un ${long?'long':'short'}.`]);
   if(tp&&(long?tp<=en:tp>=en))ck.push(['ko','El take profit está del lado equivocado de la entrada.']);
-  const slP=Math.abs(en-sl)+sp,tpP=tp?Math.abs(tp-en):0,perU=slP*pv+com;let q;
-  const man=N($('#cQty').value);if(man>0)q=man;else q=cfd?Math.floor(bud/perU*100)/100:Math.floor(bud/perU);
+  const slP=Math.abs(en-sl)+sp,tpP=tp?Math.abs(tp-en):0,perU=slP*pv+com;let q;const lad=pm?planSize(a,P,ps,slP):null;const fi=hasFloor(a)?floorInfo(a):null,fcap=P?(ps.locked&&ps.cushion>=P.c3&&ps.kpi.ok?3:2):2,fmax=fi?floorTrade(fi,perU,0,fcap).cmax:null;if(lad&&fi&&fmax<lad.q){lad.q=fmax;lad.lim.push('riesgo máximo hasta el piso')}$('#cQty').placeholder=lad?String(lad.q):'auto';
+  const man=N($('#cQty').value);if(man>0)q=man;else if(lad)q=lad.q;else q=cfd?Math.floor(bud/perU*100)/100:Math.floor(bud/perU);
   const risk=q*perU,rew=tpP?q*(tpP*pv-com):0,rr=tpP?tpP/slP:NaN;
   out(q>0?(cfd?fx(q,2):String(q)):'0',cfd?`lote${q===1?'':'s'} de ${$('#cInst').value}`:`contrato${q===1?'':'s'} ${$('#cInst').value}`);
   $('#rRisk').textContent=fmt$(risk,2);$('#rRiskP').textContent=pct(risk/(s.bal||1)*100,2)+' del balance';$('#rRew').textContent=tpP?fmt$(rew,2):'—';$('#rRewP').textContent=tpP?pct(rew/(s.bal||1)*100,2)+' del balance':'';
   $('#rRR').textContent=Number.isFinite(rr)?'1 : '+fx(rr,2):'—';$('#rPts').textContent=`SL ${fx(slP,2)} pts${sp?' (incl. spread)':''}${tpP?' · TP '+fx(tpP,2)+' pts':''}`;
+  const fbx=$('#rFloor');fbx.hidden=!fi;if(fi){const ft=floorTrade(fi,perU,risk,fcap);
+    fbx.className='fbox'+(ft.level==='rd'?' rd':ft.level==='or'?' or':'');
+    fbx.innerHTML=`<div class="jh"><span class="note">Piso de drawdown EOD</span>${floorBadge(fi)}</div><div class="fgrid"><div>Margen hasta el piso<b>${esc(fmt$(fi.margin))}</b></div><div>Pérdida diaria disp.<b>${fi.dllAvail===Infinity?'sin límite':esc(fmt$(fi.dllAvail))}</b></div><div>Riesgo máx. por operación<b>${esc(fmt$(fi.riskMax))}</b></div><div>Contratos máximos<b>${ft.cmax}</b></div><div>Stops hasta el piso<b class="${ft.level==='ok'?'':ft.level==='or'?'wn':'dn'}">${ft.stops}</b></div>${fi.toLock!=null?`<div>Falta para bloquear<b>${esc(fmt$(fi.toLock))}</b></div>`:''}</div>`;
+    if(ft.level==='rd'){ck.push(['ko',`El riesgo de ${fmt$(risk,2)} supera ${risk>fi.margin?`el margen hasta el piso (${fmt$(fi.margin)})`:`la pérdida diaria disponible (${fmt$(fi.dllAvail)})`}.`])}
+    else if(ft.level==='or')ck.push(['wa',`Margen hasta el piso de ${fmt$(fi.margin)}: alcanza para ${ft.stops} stop${ft.stops===1?'':'s'} de esta operación (menos de 2).`]);
+    else ck.push(['ok',`El margen hasta el piso alcanza para ${ft.stops} stops de esta operación.`]);
+    if(q>ft.cmax)ck.push(['ko',`${q} contratos superan el máximo de ${ft.cmax} (riesgo máx. ${fmt$(fi.riskMax)} ÷ ${fmt$(perU,2)} por contrato, tope ${fcap} del plan).`])}
+  let pk=null;if(pm){pk=planChecks(a,P,ps,lad,{q,risk,rew,slP,en,sl,tp,lg,ck,com,pv})}else{
   if(q<=0)ck.push(['ko',`El presupuesto (${fmt$(bud,2)}) no alcanza para ${cfd?'0,01 lotes':'1 contrato'} con este stop (${fmt$(perU,2)} por unidad).`]);
   else ck.push(['ok',`Riesgo de ${fmt$(risk,2)} dentro del presupuesto de ${fmt$(bud,2)}.`]);
-  if(risk/(s.bal||1)*100>2)ck.push(['wa','El riesgo supera el 2 % del balance que fija tu plan.']);
+  if(risk/(s.bal||1)*100>2)ck.push(['wa','El riesgo supera el 2 % del balance que fija tu plan.'])}
   if(Number.isFinite(rr))ck.push([rr>=2?'ok':'wa',rr>=2?`R:R de ${fx(rr,2)} cumple el mínimo de 2.`:`R:R de ${fx(rr,2)} por debajo de 2.`]);
-  if(a.kind==='fondeo'){if(s.room!=null)ck.push([risk<s.room*.5?'ok':risk<s.room?'wa':'ko',`Este stop consume ${pct(risk/(s.room||1)*100)} del drawdown disponible (${fmt$(s.room)}).`]);
-    if(s.dailyRoom!=null)ck.push([risk<=s.dailyRoom?'ok':'ko',`Pérdida diaria disponible: ${fmt$(s.dailyRoom)}.`]);
+  if(a.kind==='fondeo'){if(s.room!=null&&!fi)ck.push([risk<s.room*.5?'ok':risk<s.room?'wa':'ko',`Este stop consume ${pct(risk/(s.room||1)*100)} del drawdown disponible (${fmt$(s.room)}).`]);
+    if(s.dailyRoom!=null&&!pm)ck.push([risk<=s.dailyRoom?'ok':'ko',`Pérdida diaria disponible: ${fmt$(s.dailyRoom)}.`]);
     const mc=effMaxC(a,s);if(mc&&!cfd){const eq=q/(MICRO[$('#cInst').value]||1);ck.push([eq<=mc?'ok':'ko',`Equivale a ${fx(eq,1)} mini; la firma permite ${mc}${FIRMS[a.firm]?.scale&&a.phase==='Fondeada'?' según el escalado actual':''}.`])}}
-  const mt=N(a.maxTrades);if(mt)ck.push([s.tradesToday<mt?'ok':'ko',`Trades hoy: ${s.tradesToday} de ${mt}.`]);
-  const m=toMin($('#cTime').value);if(m!=null)ck.push([m>=570&&m<=660?'ok':'wa',m>=570&&m<=660?'Dentro de la ventana de entradas 09:30–11:00 NY.':'Fuera de la ventana de entradas 09:30–11:00 NY.']);
-  if(q>0&&!ck.some(c=>c[0]==='ko'&&c[1].includes('lado')||c[1].startsWith('El stop')))CALC={acc:a.id,sym:$('#cInst').value,dir:S.dir,qty:q,pv,entry:en,sl,tp:tp||null,slPts:slP,tpPts:tpP,risk,reward:rew,rr:Number.isFinite(rr)?rr:null,comm:q*com,spread:sp};
+  const mt=N(a.maxTrades);if(mt&&!pm)ck.push([s.tradesToday<mt?'ok':'ko',`Trades hoy: ${s.tradesToday} de ${mt}.`]);
+  const m=toMin($('#cTime').value);if(m!=null&&!pm)ck.push([m>=570&&m<=660?'ok':'wa',m>=570&&m<=660?'Dentro de la ventana de entradas 09:30–11:00 NY.':'Fuera de la ventana de entradas 09:30–11:00 NY.']);
+  if(q>0&&!ck.some(c=>c[0]==='ko'&&c[1].includes('lado')||c[1].startsWith('El stop'))){CALC={acc:a.id,sym:$('#cInst').value,dir:S.dir,qty:q,pv,entry:en,sl,tp:tp||null,slPts:slP,tpPts:tpP,risk,reward:rew,rr:Number.isFinite(rr)?rr:null,comm:q*com,spread:sp,...(pk||{})};if(fi){const ft=floorTrade(fi,perU,risk,fcap);CALC.floorStart=fi.floor;CALC.floorStatus=fi.status;CALC.marginStart=Math.round(fi.margin*100)/100;if(ft.level==='rd'||q>ft.cmax){CALC.blocked=true;if(CALC.pchecks){CALC.pchecks.limites=false}}}}
   done()}
+function planChecks(a,P,ps,lad,c){const {q,risk,rew,slP,en,lg,ck,com,pv}=c,date=$('#cDate').value||nyDate(),m=toMin($('#cTime').value),blocks=[];
+  if(date===ps.today){for(const r of ps.dayBlock){ck.push(['ko','Día bloqueado: '+r+'.']);blocks.push('limites')}for(const r of ps.weekBlock){ck.push(['ko','Semana bloqueada: '+r+'.']);blocks.push('limites')}}
+  ck.push(['ok',`Escalera: ${lad.q} ${P.sym} (${lad.why})${lad.lim.length?' · limitado a '+lad.q+' por '+lad.lim.join(', '):''}.`]);
+  if(q>lad.q){ck.push(['ko',`Sobre-tamaño: ${q} contratos cuando la escalera permite ${lad.q}.`]);blocks.push('tamano')}
+  if(slP>P.maxStop)ck.push(['wa',`Stop de ${fx(slP,1)} pts mayor a ${P.maxStop}: solo 1 ${P.sym} o no operar.`]);
+  if(ps.redForced)ck.push(['wa',ps.redInfo+'.']);
+  if(ps.cushion<P.c1)ck.push(['wa',`Colchón bajo (${fmt$(ps.cushion)}): máximo 1 trade hoy y solo setups A+.`]);
+  const nT=ps.dayTrades;if(date===ps.today&&nT<ps.maxT)ck.push([nT>=P.tradesDay?'wa':'ok',nT>=P.tradesDay?`Ya hiciste ${nT} trade(s) hoy: el plan es ${P.tradesDay} (máx. ${ps.maxT}). Solo un A+.`:`Trades hoy: ${nT} de ${P.tradesDay} (máx. ${ps.maxT}).`]);
+  if(risk>ps.marginLeft)blocks.push('limites');
+  if(date===ps.today&&ps.dayPnl-risk<=-P.dayLoss)ck.push(['wa',`Si sale el SL, el día cierra en ${fmt$(ps.dayPnl-risk)} y queda bloqueado.`]);
+  if(rew&&date===ps.today&&ps.dayPnl+rew>P.dayGainMax)ck.push(['wa',`El TP llevaría el día a ${fmt$(ps.dayPnl+rew)}, sobre el tope de ${fmt$(P.dayGainMax)}: considera cerrar antes (máx. ${fmt$(P.dayGainMax-ps.dayPnl)} más).`]);
+  if(rew){const dayP=ps.dayPnl+rew,cyc=ps.profit+rew;if(dayP>0&&cyc>0&&dayP/cyc*100>P.consistAlert)ck.push(['wa',`Consistencia: un día de ${fmt$(dayP)} sería el ${pct(dayP/cyc*100)} de la ganancia del ciclo (máx. ${P.consistAlert} %).`])}
+  let inW=null;if(m!=null){inW=m>=toMin(P.winStart)&&m<=toMin(P.winEnd);ck.push([inW?'ok':'ko',inW?`Dentro de la ventana ${P.winStart}–${P.winEnd} NY (flat a las ${P.flat}).`:`Fuera de la ventana ${P.winStart}–${P.winEnd} NY: ruptura.`]);if(!inW)blocks.push('horario')}
+  const nc=newsCheck(date,m,P);let newsTxt='';
+  if(nc.inside){newsTxt=`${nc.inside.time} ${nc.inside.title}`;ck.push(['ko',`Noticia roja ${nc.inside.time} (${nc.inside.title}): sin posición de ${fromMin(toMin(nc.inside.time)-P.newsBefore)} a ${fromMin(toMin(nc.inside.time)+P.newsAfter)}.`]);blocks.push('noticias')}
+  else if(nc.next){newsTxt=`${nc.next.time} ${nc.next.title}`;const dm=toMin(nc.next.time)-m;ck.push([dm<=30?'wa':'ok',`Próxima noticia roja: ${nc.next.time} NY (${nc.next.title}), en ${dm} min. Sin posición de ${fromMin(toMin(nc.next.time)-P.newsBefore)} a ${fromMin(toMin(nc.next.time)+P.newsAfter)}.`])}
+  else if(nc.ev.length===0&&S.ff.some(x=>x.date===date))ck.push(['ok','Sin noticias rojas registradas hoy.']);
+  const sg=lg?1:-1,tk=P.tick||.25,r1=en+sg*slP*P.partialR,r15=en+sg*slP*P.beR,be=en+sg*Math.ceil((com/pv)/tk)*tk,f=x=>fx(x,2);
+  $('#rMgmt').innerHTML=`<b>Gestión según el plan</b><ul>${q>=2?`<li>Parcial de 1 contrato en <b>${f(r1)}</b> (+${P.partialR}R).</li><li>Resto a BE + costos (<b>${f(be)}</b>) cuando toque <b>${f(r15)}</b> (+${fx(P.beR,1)}R).</li>`:`<li>Stop a BE + costos (<b>${f(be)}</b>) desde <b>${f(r15)}</b> (+${fx(P.beR,1)}R).</li>`}<li>TP de referencia ${P.tpRef} pts (~${fx(P.tpRef/slP,1)}R) o la liquidez opuesta. Stop solo a favor, sin promediar en contra.</li><li>Flat a las ${P.flat} NY.</li></ul>`;$('#rMgmt').hidden=false;
+  const pchecks={stopEntrada:true,tamano:!blocks.includes('tamano'),horario:inW==null?undefined:inW,noticias:nc.inside?false:undefined,limites:!blocks.includes('limites')};
+  return{blocked:blocks.length>0,plan:true,pchecks,cushionStart:Math.round(ps.cushion*100)/100,dayPnlBefore:ps.dayPnl,ladderQty:lad.q,news:newsTxt}}
 function resetTime(){$('#cDate').value=nyDate();$('#cTime').value=hm('America/New_York')}
-$('#rSave').onclick=async()=>{if(!CALC)return;const t={...CALC,date:$('#cDate').value||nyDate(),time:$('#cTime').value||hm('America/New_York'),setup:$('#cSet').value,note:$('#cNote').value,result:'Abierta',pnl:0,checks:{},shots:[],createdAt:Date.now()};
-  await put('trades','t'+uid(),t);toast('Entrada registrada','ok');$('#cNote').value='';resetTime()};
+$('#rSave').onclick=async()=>{if(!CALC)return;const t={...CALC,date:$('#cDate').value||nyDate(),time:$('#cTime').value||hm('America/New_York'),setup:$('#cSet').value,note:$('#cNote').value,result:'Abierta',pnl:0,checks:{},shots:[],createdAt:Date.now()};delete t.blocked;
+  await put('trades','t'+uid(),t);toast(CALC.blocked?'Entrada registrada fuera del plan':'Entrada registrada',CALC.blocked?'dn':'ok');$('#cNote').value='';resetTime()};
 $('#regF').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.reg=b.dataset.f;$$('#regF .chip').forEach(x=>x.classList.toggle('on',x===b));renderReg()};
 function renderReg(){const id=$('#cAcc').value;let ts=S.trades.filter(t=>t.acc===id).sort(cmpT).reverse();if(S.reg==='open')ts=ts.filter(t=>t.result==='Abierta');if(S.reg==='closed')ts=ts.filter(closed);
   $('#regE').textContent=ts.length?'':'Sin entradas registradas para esta cuenta.';
@@ -766,7 +957,7 @@ function queueSign(p){if(PEND.has(p))return;PEND.add(p);clearTimeout(signT);sign
 const shotUrl=s=>{if(s.path){if(SIGN[s.path])return SIGN[s.path];queueSign(s.path);return BLANK}const u=String(s.url||'');return u.startsWith('https://')?u:BLANK};
 function glyph(t){const up=N(t.pnl)>0,c=up?'#2fe0a0':N(t.pnl)<0?'#ff5d7d':'#9bb8ff';const pts=t.dir==='short'?'10,30 40,40 70,26 100,60 130,52 160,80 190,72':'10,80 40,66 70,74 100,44 130,50 160,22 190,30';return`<svg viewBox="0 0 200 100" width="70%" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px ${c})"/></svg>`}
 function renderJournal(){let ts=filtTrades(true).reverse();if(S.jr!=='all')ts=ts.filter(t=>t.result===S.jr);if(S.jq)ts=ts.filter(t=>[t.setup,t.note,t.comment,t.sym,t.emotion].join(' ').toLowerCase().includes(S.jq));
-  $('#jGrid').innerHTML=ts.length?ts.slice(0,150).map(t=>`<div class="card jc" data-j="${esc(t.id)}" tabindex="0" role="button"><div class="th">${t.shots&&t.shots.length?`<img alt="Captura del trade" src="${esc(shotUrl(t.shots[0]))}">`:glyph(t)}</div><div class="bd"><div class="jh"><b>${esc(t.sym)} · ${dirTxt(t)}</b><span class="rc ${esc(t.result)}">${t.result==='MAN'?'Manual':esc(t.result)}</span></div><div class="jh note" style="margin-top:6px"><span>${esc(longDate(t.date))} · ${esc(t.time)}</span><span class="num ${N(t.pnl)>0?'up':N(t.pnl)<0?'dn':''}">${t.result==='Abierta'?'':esc(sg$(t.pnl))}</span></div><p>${esc(t.setup)}${t.comment||t.note?' — '+esc(t.comment||t.note):''}</p></div></div>`).join(''):`<div class="card empty" style="grid-column:1/-1"><h3>Tu bitácora está vacía</h3><p>Cada entrada que registres en la calculadora aparecerá aquí para que añadas capturas, emociones y la lección del día.</p></div>`}
+  $('#jGrid').innerHTML=ts.length?ts.slice(0,150).map(t=>`<div class="card jc" data-j="${esc(t.id)}" tabindex="0" role="button"><div class="th">${t.shots&&t.shots.length?`<img alt="Captura del trade" src="${esc(shotUrl(t.shots[0]))}">`:glyph(t)}</div><div class="bd"><div class="jh"><b>${esc(t.sym)} · ${dirTxt(t)}${planOf(accById(t.acc))?(isBreach(t)?'<span class="badge r">Ruptura</span>':'')+(missingFields(t).length?`<span class="badge w">Faltan ${missingFields(t).length}</span>`:'<span class="badge g">Completo</span>'):''}</b><span class="rc ${esc(t.result)}">${t.result==='MAN'?'Manual':esc(t.result)}</span></div><div class="jh note" style="margin-top:6px"><span>${esc(longDate(t.date))} · ${esc(t.time)}</span><span class="num ${N(t.pnl)>0?'up':N(t.pnl)<0?'dn':''}">${t.result==='Abierta'?'':esc(sg$(t.pnl))}</span></div><p>${esc(t.setup)}${t.comment||t.note?' — '+esc(t.comment||t.note):''}</p></div></div>`).join(''):`<div class="card empty" style="grid-column:1/-1"><h3>Tu bitácora está vacía</h3><p>Cada entrada que registres en la calculadora aparecerá aquí para que añadas capturas, emociones y la lección del día.</p></div>`}
 $('#jGrid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.j)openDrawer(e.target.dataset.j)});
 function openDrawer(id){S.drawer=id;renderDrawer();$('#drawer').classList.add('open')}
 function closeDrawer(){S.drawer=null;$('#drawer').classList.remove('open')}
@@ -775,7 +966,14 @@ function renderDrawer(){const t=S.trades.find(x=>x.id===S.drawer),d=$('#drawer')
   <div class="rgrid"><div class="kpi"><span>Cantidad · entrada → salida</span><b>${esc(t.qty)} @ ${esc(t.entry)}${t.exit!=null&&t.exit!==''?' → '+esc(t.exit):''}</b></div><div class="kpi"><span>SL · TP (pts)</span><b>${esc(fx(N(t.slPts),1))} · ${t.tpPts?esc(fx(N(t.tpPts),1)):'—'}</b></div><div class="kpi"><span>Riesgo</span><b>${esc(fmt$(t.risk,2))}</b></div><div class="kpi"><span>R obtenido</span><b>${N(t.risk)&&closed(t)?esc(fx(N(t.pnl)/N(t.risk),2))+' R':'—'}</b></div></div>
   <div class="frow" style="margin-top:16px"><div class="f"><label for="dSet">Setup</label><select id="dSet">${SETUPS.map(s=>`<option${s===t.setup?' selected':''}>${esc(s)}</option>`).join('')}</select></div><div class="f"><label for="dEmo">Estado emocional</label><select id="dEmo"><option value="">—</option>${EMO.map(s=>`<option${s===t.emotion?' selected':''}>${esc(s)}</option>`).join('')}</select></div></div>
   <label>Calidad de ejecución</label><div class="stars" id="dStars">${[1,2,3,4,5].map(i=>`<button data-s="${i}" class="${N(t.rating)>=i?'on':''}" aria-label="${i} estrellas">★</button>`).join('')}</div>
-  <h4>Checklist del plan</h4>${CHECK.map((c,i)=>`<label class="ck"><input type="checkbox" data-ck="${i}"${t.checks&&t.checks[i]?' checked':''}>${esc(c)}</label>`).join('')}
+  ${(()=>{const P=planOf(a);if(!P)return `<h4>Checklist del plan</h4>${CHECK.map((c,i)=>`<label class="ck"><input type="checkbox" data-ck="${i}"${t.checks&&t.checks[i]?' checked':''}>${esc(c)}</label>`).join('')}`;
+    const miss=missingFields(t),dv=dayVsCap(t),rr=N(t.risk)&&closed(t)?N(t.pnl)/N(t.risk):null;
+    return `<h4>Plan de riesgo · ${esc(P.name)}</h4>
+    <div class="pstate ${isBreach(t)?'ko':miss.length?'wa':'ok'}">${isBreach(t)?'Ruptura del plan registrada en esta operación':miss.length?'Campos pendientes: '+esc(miss.join(', ')):'Registro completo'}</div>
+    <div class="rgrid"><div class="kpi"><span>Colchón al entrar</span><b>${t.cushionStart!=null?esc(fmt$(t.cushionStart)):'—'}</b><small>escalera: ${t.ladderQty!=null?esc(t.ladderQty)+' '+esc(P.sym):'—'}</small></div><div class="kpi"><span>Ganancia del día vs tope</span><b class="${dv>=P.dayGainMax?'wn':''}">${esc(sg$(dv))} / ${esc(fmt$(P.dayGainMax))}</b><small>acumulado del día hasta este trade</small></div><div class="kpi"><span>Resultado</span><b class="${N(t.pnl)>0?'up':N(t.pnl)<0?'dn':''}">${closed(t)?esc(sg$(t.pnl,2)):'abierta'}</b><small>${rr!=null?esc(fx(rr,2))+' R':''}</small></div><div class="kpi"><span>Cierre</span><b>${t.result==='MAN'?'Manual':esc(t.result)}</b></div></div>
+    <div class="frow" style="margin-top:14px"><div class="f"><label for="dDir">Dirección</label><select id="dDir"><option value="">—</option><option value="long"${t.dir==='long'?' selected':''}>Long</option><option value="short"${t.dir==='short'?' selected':''}>Short</option></select></div><div class="f"><label for="dTime">Hora NY</label><input id="dTime" type="time" value="${esc(t.time||'')}"></div><div class="f"><label for="dQty">Contratos</label><input id="dQty" type="number" step="1" value="${esc(t.qty??'')}"></div><div class="f"><label for="dSlp">Stop (pts)</label><input id="dSlp" type="number" step="any" value="${t.slPts?esc(t.slPts):''}"></div></div>
+    <div class="frow"><div class="f"><label for="dMae">MAE (pts en contra)</label><input id="dMae" type="number" step="any" value="${esc(t.mae??'')}"></div><div class="f"><label for="dMfe">MFE (pts a favor)</label><input id="dMfe" type="number" step="any" value="${esc(t.mfe??'')}"></div><div class="f"><label for="dNews">Noticia</label><input id="dNews" value="${esc(t.news||'')}" placeholder="Ninguna / NFP 08:30…"></div></div>
+    <h4>Cumplimiento del plan</h4>${PCHECK.map(([k,l,r])=>`<div class="pck"><span>${esc(l)}${r?'<span class="badge r" title="Incumplirla cuenta como ruptura">ruptura</span>':''}</span><select data-pk="${k}"><option value="">—</option><option value="1"${t.pchecks?.[k]===true?' selected':''}>Sí</option><option value="0"${t.pchecks?.[k]===false?' selected':''}>No</option></select></div>`).join('')}`})()}
   <h4>Capturas</h4><div class="shots" id="dShots">${(t.shots||[]).map((s,i)=>`<div class="shot"><img src="${esc(shotUrl(s))}" alt="Captura ${i+1}" data-lb="${i}"><button data-rm="${i}" aria-label="Quitar captura">✕</button></div>`).join('')}</div>
   <div class="drop" id="dDrop" style="margin-top:10px">${assets?'Arrastra imágenes, pégalas con Ctrl+V o <u>haz clic para elegir</u> (se comprimen a WebP)':'Inicia sesión para subir capturas.'}<input type="file" id="dFile" accept="image/*" multiple hidden></div>
   <h4>Comentarios y lección</h4><textarea id="dCom" placeholder="Contexto HTF, por qué entraste, cómo gestionaste y qué aprendiste">${esc(t.comment||t.note||'')}</textarea>
@@ -784,6 +982,11 @@ function renderDrawer(){const t=S.trades.find(x=>x.id===S.drawer),d=$('#drawer')
   const save=async patch=>{const c=clone(S.trades.find(x=>x.id===t.id));Object.assign(c,patch);await put('trades',t.id,c)};
   $('#dSet').onchange=e=>save({setup:e.target.value});$('#dEmo').onchange=e=>save({emotion:e.target.value});$('#dCom').onchange=e=>save({comment:e.target.value});
   $('#dStars').onclick=e=>{const b=e.target.closest('button');if(b)save({rating:N(b.dataset.s)})};
+  if($('#dDir')){$('#dDir').onchange=e=>save({dir:e.target.value});$('#dTime').onchange=e=>save({time:e.target.value});$('#dNews').onchange=e=>save({news:e.target.value});
+    $('#dMae').onchange=e=>save({mae:e.target.value===''?null:N(e.target.value)});$('#dMfe').onchange=e=>save({mfe:e.target.value===''?null:N(e.target.value)});
+    const reRisk=(q,sp)=>{const pv=N(t.pv)||2,c=N(t.comm);return q&&sp?{risk:Math.round((sp*pv*q+c)*100)/100}:{}};
+    $('#dQty').onchange=e=>{const q=N(e.target.value);save({qty:q,...reRisk(q,N(t.slPts))})};$('#dSlp').onchange=e=>{const sp=N(e.target.value);save({slPts:sp,...reRisk(N(t.qty),sp)})};
+    d.querySelectorAll('[data-pk]').forEach(s=>s.onchange=()=>{const pc={...(t.pchecks||{})};if(s.value==='')delete pc[s.dataset.pk];else pc[s.dataset.pk]=s.value==='1';save({pchecks:pc})})}
   d.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{const ch={...(t.checks||{})};ch[c.dataset.ck]=c.checked;save({checks:ch})});
   $('#dShots').onclick=e=>{const r=e.target.closest('[data-rm]'),l=e.target.closest('[data-lb]');if(r){const sh=(t.shots||[]).slice();const [gone]=sh.splice(N(r.dataset.rm),1);save({shots:sh});if(gone&&gone.path&&sb)sb.storage.from('shots').remove([gone.path])}if(l){$('#lb').innerHTML=`<div class="ch"><span class="note">Captura</span><button class="ib" data-close>✕</button></div><img alt="Captura ampliada" src="${esc(shotUrl(t.shots[N(l.dataset.lb)]))}">`;$('#ovLb').hidden=false}};
   const dp=$('#dDrop');dp.onclick=()=>assets&&$('#dFile').click();$('#dFile').onchange=e=>addShots(e.target.files);
@@ -796,7 +999,7 @@ async function addShots(files){if(!sb){toast('Inicia sesión para subir capturas
   if(!add.length)return;const c=clone(S.trades.find(x=>x.id===id));c.shots=[...(c.shots||[]),...add];await put('trades',id,c);toast('Capturas guardadas','ok')}
 document.addEventListener('paste',e=>{if(!S.drawer)return;const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addShots(f)}});
 async function aiReview(id){const t=S.trades.find(x=>x.id===id),a=accById(t.acc),b=$('#dAI');b.disabled=true;b.textContent='Analizando…';
-  const data={instrumento:t.sym,direccion:t.dir,fecha:t.date,horaNY:t.time,cantidad:t.qty,entrada:t.entry,stopPts:t.slPts,objetivoPts:t.tpPts,rrPlaneado:t.rr,riesgoUSD:t.risk,resultado:t.result,pnlUSD:t.pnl,setup:t.setup,emocion:t.emotion||'',calidad:t.rating||'',checklist:CHECK.map((c,i)=>c+': '+(t.checks&&t.checks[i]?'sí':'no')),cuenta:a?{tipo:a.kind,producto:a.mode,fase:a.phase}:null,comentario:t.comment||t.note||''};
+  const data={instrumento:t.sym,direccion:t.dir,fecha:t.date,horaNY:t.time,cantidad:t.qty,entrada:t.entry,stopPts:t.slPts,objetivoPts:t.tpPts,rrPlaneado:t.rr,riesgoUSD:t.risk,resultado:t.result,pnlUSD:t.pnl,setup:t.setup,emocion:t.emotion||'',calidad:t.rating||'',checklist:planOf(a)?PCHECK.map(([k,l])=>l+': '+(t.pchecks?.[k]===true?'sí':t.pchecks?.[k]===false?'no':'sin evaluar')):CHECK.map((c,i)=>c+': '+(t.checks&&t.checks[i]?'sí':'no')),mae:t.mae,mfe:t.mfe,colchonInicio:t.cushionStart,noticia:t.news||'',cuenta:a?{tipo:a.kind,producto:a.mode,fase:a.phase}:null,comentario:t.comment||t.note||''};
   const prompt=`Eres un mentor de trading experto en metodología ICT y en futuros del NASDAQ (NQ/MNQ). El trader opera en la ventana 09:30–11:00 NY, busca R:R mínimo de 2 y arriesga como máximo 2 % por operación. Revisa este trade con criterio profesional y honesto. Responde en español formal, sin markdown, en un máximo de 170 palabras, con estas cuatro secciones en líneas separadas: "Lectura:", "Lo que se hizo bien:", "Lo que mejorar:", "Lección para el journal:". No inventes datos de mercado que no estén aquí.\n\nDatos del trade (JSON): ${JSON.stringify(data)}`;
   try{const r=await sample(prompt,{modelTier:'default'});const c=clone(S.trades.find(x=>x.id===id));c.ai=(r.text||'').trim();await put('trades',id,c)}catch(e){toast(e.message||'No se pudo obtener la revisión','dn');b.disabled=false;b.textContent='Pedir revisión a Claude'}}
 
@@ -868,7 +1071,7 @@ let loading=false;
 async function loadAll(){if(!sb||loading)return;loading=true;const slow=setTimeout(()=>setStore('slow'),10000);
   try{const [a,t,r,f]=await Promise.all([fetchAll('accounts'),fetchAll('trades'),fetchAll('reports','date',120),fetchAll('ffnews','date',30)]);
     const m=rows=>rows.map(x=>({...x.data,id:x.id}));S.accounts=m(a);S.trades=m(t);S.reports=m(r);S.ff=m(f);setStore(true,'Sincronizado · '+hm('America/La_Paz'))}
-  catch(e){setStore(false);toast('Error al cargar datos: '+(e.message||e),'dn')}finally{clearTimeout(slow);loading=false;render()}}
+  catch(e){setStore(false);toast('Error al cargar datos: '+(e.message||e),'dn')}finally{clearTimeout(slow);loading=false;render();syncFloors()}}
 async function aiCall(prompt){const {data,error}=await sb.functions.invoke('ai',{body:{prompt}});
   if(error){let code='';try{code=(await error.context.json()).error}catch(_){}const e=new Error(code==='missing_api_key'?'Falta configurar ANTHROPIC_API_KEY en Supabase':'Error del servicio de IA'+(code?' ('+code+')':''));e.code=code;throw e}
   return{text:String(data&&data.text||'')}}
