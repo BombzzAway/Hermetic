@@ -129,8 +129,9 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
 .bar{height:10px;border-radius:10px;background:rgba(120,170,255,.1);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--bl),var(--cy));box-shadow:0 0 14px rgba(67,210,255,.6);transition:width .6s}
 .bar i.w{background:linear-gradient(90deg,#ffb547,#ff9a3c)}.bar i.d{background:linear-gradient(90deg,#ff5d7d,#ff4b5c)}.bar i.g{background:linear-gradient(90deg,#2fe0a0,#43d2ff)}
-.stat{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px solid rgba(120,170,255,.08)}
-.stat b{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.stat{display:flex;justify-content:space-between;gap:14px;font-size:13px;padding:5px 0;border-top:1px solid rgba(120,170,255,.08)}
+.stat b{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;text-align:right}
+.stat span{flex:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:13px;border:1px solid var(--line2);background:rgba(6,16,44,.6)}
@@ -154,6 +155,10 @@ tr:hover td{background:rgba(61,123,255,.05)}
 .rc{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .rc.TP{background:rgba(47,224,160,.16);color:var(--up)}.rc.SL{background:rgba(255,93,125,.16);color:var(--dn)}.rc.BE{background:rgba(155,184,255,.14);color:var(--ice)}.rc.MAN{background:rgba(67,210,255,.14);color:var(--cy)}.rc.Abierta{background:rgba(255,181,71,.16);color:var(--warn)}
 .tacts{display:flex;gap:5px;flex-wrap:nowrap}
+.otr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(120,170,255,.1)}.otr:first-child{border-top:0}.otr .tacts{flex-wrap:wrap;justify-content:flex-end}
+.avh{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px;align-items:start}.avh .bal{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(30px,4vw,44px);margin:10px 0 2px;white-space:nowrap}
+.minik{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}.minik .kpi b{font-size:18px}
+@media(max-width:900px){.avh{grid-template-columns:minmax(0,1fr)}}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .jc{margin:0;padding:0;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .jc:hover{transform:translateY(-3px);box-shadow:0 20px 50px -20px rgba(67,210,255,.45)}
@@ -313,6 +318,27 @@ tr:hover td{background:rgba(61,123,255,.05)}
 <section class="view" id="v-cuentas" hidden>
   <div class="ch"><p class="mut" style="margin:0;max-width:640px">Cada cuenta lleva su balance, su drawdown y sus reglas. En las cuentas de fondeo, el umbral se recalcula con cada cierre registrado.</p><button class="btn pri" id="accNew">Nueva cuenta</button></div>
   <div class="acc-grid" id="accGrid"></div>
+</section>
+
+<!-- DETALLE DE CUENTA -->
+<section class="view" id="v-cuenta" hidden>
+  <div class="ch"><a class="btn sm" href="#cuentas">← Todas las cuentas</a><div><button class="btn sm pri" id="avCalc">Calcular entrada</button><button class="btn sm" id="avEdit">Editar cuenta</button></div></div>
+  <div class="card" id="avHead"></div>
+  <div class="grid2">
+    <div class="card"><div class="ch"><h3>Operaciones abiertas</h3><span class="note" id="avOpenN"></span></div><div id="avOpen"></div></div>
+    <div class="card"><div class="ch"><h3>Resumen de hoy</h3><span class="note" id="avTodayD"></span></div><div id="avToday"></div></div>
+  </div>
+  <div class="card"><div class="ch"><h3>Resumen de la cuenta</h3><div class="chips" id="avGran"><button class="chip on" data-g="d">Días</button><button class="chip" data-g="w">Semanas</button><button class="chip" data-g="m">Meses</button></div></div>
+    <div class="fig" style="min-height:220px"><svg id="aBars" role="img" aria-label="P&amp;L por periodo"></svg></div>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Periodo</th><th class="n">Trades</th><th class="n">G / P / BE</th><th class="n">Win rate</th><th class="n">P&amp;L</th><th class="n">Balance al cierre</th></tr></thead><tbody id="avPer"></tbody></table></div>
+  </div>
+  <div class="card"><div class="ch"><h3>Analytics de la cuenta</h3><span class="note" id="avAnN"></span></div><div class="kpis" id="avKpis" style="margin-top:0"></div></div>
+  <div class="card"><div class="ch"><h3>Balance · retrocesos de Fibonacci</h3></div><div class="fig"><svg id="aEq"></svg></div></div>
+  <div class="grid3">
+    <div class="card"><h3>Por setup</h3><div id="avSetup" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Por día de la semana</h3><div id="avDow" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Por hora de entrada (NY)</h3><div id="avHour" style="margin-top:10px"></div></div>
+  </div>
 </section>
 
 <!-- RIESGO -->
@@ -478,7 +504,7 @@ function accStats(a){const ts=S.trades.filter(t=>t.acc===a.id&&closed(t)).sort(c
   const dd=N(a.dd);let thr=null;
   if(a.kind==='fondeo'&&dd){if(a.ddType==='static')thr=size-dd;else{thr=(a.ddType==='eod'?eod:pk)-dd;if(N(a.stopAt))thr=Math.min(thr,N(a.stopAt))}}
   const today=nyDate(),tp=days[today]||0,profit=bal-size,best=Math.max(0,...Object.values(days));
-  return{bal,profit,pk,thr,room:thr==null?null:bal-thr,todayPnl:tp,dailyRoom:N(a.daily)?N(a.daily)+tp:null,days:Object.keys(days).length,consist:profit>0?best/profit*100:NaN,tradesToday:S.trades.filter(t=>t.acc===a.id&&t.date===today).length,n:ts.length,open:S.trades.filter(t=>t.acc===a.id&&t.result==='Abierta').length,targetPct:N(a.target)?profit/N(a.target)*100:NaN}}
+  return{bal,profit,pk,eod,best,thr,room:thr==null?null:bal-thr,todayPnl:tp,dailyRoom:N(a.daily)?N(a.daily)+tp:null,days:Object.keys(days).length,consist:profit>0?best/profit*100:NaN,tradesToday:S.trades.filter(t=>t.acc===a.id&&t.date===today).length,n:ts.length,open:S.trades.filter(t=>t.acc===a.id&&t.result==='Abierta').length,targetPct:N(a.target)?profit/N(a.target)*100:NaN}}
 function filtTrades(all){let ts=S.trades.filter(all?()=>true:closed);if(S.acc!=='all')ts=ts.filter(t=>t.acc===S.acc);if(!all&&S.period!=='all'){const lim=new Date(Date.now()-N(S.period)*864e5).toISOString().slice(0,10);ts=ts.filter(t=>t.date>=lim)}return ts.sort(cmpT)}
 function group(ts,fn,order){const m=new Map();for(const t of ts){const k=fn(t);if(k==null)continue;if(!m.has(k))m.set(k,[]);m.get(k).push(t)}let it=[...m].map(([k,a])=>{const s=stats(a);return{k,v:s.net,n:a.length,wr:s.wr}});if(order)it.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));else it.sort((a,b)=>b.v-a.v);return it}
 function rows(items){if(!items.length)return'<p class="note">Sin datos en el periodo.</p>';const mx=Math.max(1,...items.map(i=>Math.abs(i.v)));return items.map(i=>`<div class="row"><span>${esc(i.k)}</span><span class="rb"><i class="${i.v<0?'neg':''}" style="width:${(Math.abs(i.v)/mx*100).toFixed(1)}%"></i></span><span class="num ${i.v<0?'dn':'up'}">${sg$(i.v)}</span><span class="rn">${i.n} trade${i.n===1?'':'s'} · win rate ${pct(i.wr)}</span></div>`).join('')}
@@ -517,19 +543,20 @@ function drawOrbit(st,disc){const R=[{r:146,v:(st.wr||0)/100,c:'#43d2ff',l:'Win 
   s+=`<circle cx="160" cy="160" r="47" fill="#06102e" stroke="rgba(67,210,255,.55)" stroke-width="1.2"/>`;
   s+=`<text x="160" y="158" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, ui-monospace, monospace" font-size="${Math.abs(st.net)>=1e4?14:17}" font-weight="700">${esc(sg$(st.net))}</text><text x="160" y="177" text-anchor="middle" fill="#9fdcff" font-family="Cinzel, Georgia, serif" font-size="10.5" letter-spacing="1">P&amp;L NETO</text>`;
   $('#orbit').innerHTML=s;$('#orbLeg').innerHTML=R.map(o=>`<span><i style="background:${o.c}"></i>${o.l}: <b class="num">${o.t}</b></span>`).join('');}
-function drawEq(){const s=$('#eq');if(!s||S.view!=='panel')return;const W=s.clientWidth,H=s.clientHeight,v=EQ;if(!W)return;
+function drawEq(){if(S.view==='panel')drawCurve($('#eq'),EQ);else if(S.view==='cuenta'){drawCurve($('#aEq'),AEQ,N(accById(S.accView)?.size));drawBars()}}
+function drawCurve(s,v,ref=0){if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
   if(v.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8ea3cc" font-size="14">La curva aparecerá con tu primera operación cerrada</text>`;return}
-  const sm=W<520,p={l:sm?8:64,r:sm?14:52,t:14,b:sm?10:26},mn=Math.min(0,...v),mx=Math.max(0,...v),rg=(mx-mn)||1;
+  const sm=W<520,p={l:sm?8:64,r:sm?14:52,t:14,b:sm?10:26},mn=Math.min(ref,...v),mx=Math.max(ref,...v),rg=(mx-mn)||1;
   const X=i=>p.l+i*(W-p.l-p.r)/(v.length-1),Y=x=>p.t+(mx-x)*(H-p.t-p.b)/rg;
   let g='<defs><linearGradient id="ea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43d2ff" stop-opacity=".45"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></linearGradient><filter id="eg"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
   const lo=Math.min(...v),hi=Math.max(...v);if(!sm&&hi>lo)for(const f of [0,.236,.382,.5,.618,.786,1]){const val=hi-(hi-lo)*f,y=Y(val),gold=f===.618||f===.5;g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y}" y2="${y}" stroke="${gold?'rgba(67,210,255,.35)':'rgba(120,170,255,.12)'}" stroke-dasharray="${f===0||f===1?'':'3 5'}"/><text x="${p.l-10}" y="${y+4}" text-anchor="end" fill="#8ea3cc" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace">${esc(fmt$(val))}</text><text x="${W-p.r+6}" y="${y+4}" fill="${gold?'#43d2ff':'#6f86b3'}" font-size="10.5" font-family="JetBrains Mono, ui-monospace, monospace">${f.toFixed(3)}</text>`}
-  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(155,184,255,.45)" stroke-dasharray="4 5"/>`;
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="rgba(155,184,255,.45)" stroke-dasharray="4 5"/>`;
   const pts=v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1));
-  g+=`<path d="M${X(0)},${Y(0)} L${pts.join(' L')} L${X(v.length-1)},${Y(0)} Z" fill="url(#ea)"/><polyline points="${pts.join(' ')}" fill="none" stroke="#43d2ff" stroke-width="2.5" stroke-linejoin="round" filter="url(#eg)"/>`;
+  g+=`<path d="M${X(0)},${Y(ref)} L${pts.join(' L')} L${X(v.length-1)},${Y(ref)} Z" fill="url(#ea)"/><polyline points="${pts.join(' ')}" fill="none" stroke="#43d2ff" stroke-width="2.5" stroke-linejoin="round" filter="url(#eg)"/>`;
   const lx=X(v.length-1),ly=Y(v[v.length-1]);g+=`<circle cx="${lx}" cy="${ly}" r="9" fill="rgba(67,210,255,.25)"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="#fff"/>`;
   if(!sm)g+=`<text x="${p.l}" y="${H-6}" fill="#8ea3cc" font-size="11">Trade 1</text><text x="${W-p.r}" y="${H-6}" text-anchor="end" fill="#8ea3cc" font-size="11">Trade ${v.length-1}</text>`;
   s.innerHTML=g}
-new ResizeObserver(()=>drawEq()).observe($('#eq'));
+const curveRO=new ResizeObserver(()=>drawEq());curveRO.observe($('#eq'));curveRO.observe($('#aEq'));curveRO.observe($('#aBars'));
 function renderCal(){const now=nyDate();if(!S.cal)S.cal=now.slice(0,7);const [y,m]=S.cal.split('-').map(Number);$('#calT').textContent=MES[m-1][0].toUpperCase()+MES[m-1].slice(1)+' '+y;
   const ts=S.trades.filter(t=>closed(t)&&(S.acc==='all'||t.acc===S.acc)&&t.date&&t.date.startsWith(S.cal));const dm={};for(const t of ts)dm[t.date]=(dm[t.date]||0)+N(t.pnl);
   const mx=Math.max(1,...Object.values(dm).map(Math.abs));const first=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m,0)).getUTCDate();
@@ -570,8 +597,9 @@ function renderAccounts(){const g=$('#accGrid');if(!S.accounts.length){g.innerHT
       <div class="bal">${esc(fmt$(s.bal,2))}</div><div class="${s.profit>=0?'up':'dn'} num">${esc(sg$(s.profit,2))} <span class="mut">(${esc(pct(s.profit/(N(a.size)||1)*100,1))})</span></div> ${status}
       ${m}<div class="stat"><span>Hoy</span><b class="${s.todayPnl>=0?'up':'dn'}">${esc(sg$(s.todayPnl))} · ${s.tradesToday}/${esc(a.maxTrades||'∞')} trades</b></div><div class="stat"><span>Operaciones cerradas / abiertas</span><b>${s.n} / ${s.open}</b></div>
       ${a.notes?`<p class="note">${esc(a.notes)}</p>`:''}
-      <div class="acts"><button class="btn sm pri" data-calc="${esc(a.id)}">Calcular entrada</button><button class="btn sm" data-edit="${esc(a.id)}">Editar</button><button class="btn sm r" data-delacc="${esc(a.id)}">Eliminar</button></div></div>`}).join('')}
+      <div class="acts"><button class="btn sm pri" data-view="${esc(a.id)}">Ver cuenta</button><button class="btn sm" data-calc="${esc(a.id)}">Calcular entrada</button><button class="btn sm" data-edit="${esc(a.id)}">Editar</button><button class="btn sm r" data-delacc="${esc(a.id)}">Eliminar</button></div></div>`}).join('')}
 $('#accGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.view){openAccView(b.dataset.view)}
   if(b.dataset.calc){$('#cAcc').value=b.dataset.calc;location.hash='riesgo';onAccChange()}
   if(b.dataset.edit)openAcc(accById(b.dataset.edit));
   if(b.dataset.delacc){const a=accById(b.dataset.delacc);confirmBox('¿Eliminar la cuenta '+a.name+'?','Sus operaciones registradas se conservan, pero quedarán sin cuenta asociada.',()=>del('accounts',a.id))}};
@@ -593,6 +621,73 @@ $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target.closest('[data-c
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ovLb').hidden){$('#ovLb').hidden=true;return}if(!$('#ovAcc').hidden||!$('#ovGen').hidden||!$('#ovLogin').hidden)return;closeDrawer()}});
 function confirmBox(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="acts"><button class="btn r" id="gOk">Confirmar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gOk').onclick=async()=>{$('#ovGen').hidden=true;await fn()}}
 function askNum(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="f"><input id="gIn" type="number" step="any" inputmode="decimal"></div><div class="acts"><button class="btn pri" id="gOk">Guardar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gIn').focus();$('#gOk').onclick=async()=>{const v=$('#gIn').value;if(v==='')return;$('#ovGen').hidden=true;await fn(N(v))}}
+
+/* ---------- Detalle de cuenta ---------- */
+let AEQ=[],ABARS=[];S.gran='d';
+function openAccView(id){S.accView=id;try{localStorage.setItem('hermetic.accView',id)}catch(_){}if(location.hash==='#cuenta')route();else location.hash='cuenta'}
+const pKey=(d,g)=>{if(g==='d')return d;if(g==='m')return d.slice(0,7);const [y,m,dd]=d.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,dd));t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
+const pLabel=(k,g)=>{const ab=i=>MES[i].slice(0,3);if(g==='m'){const [y,m]=k.split('-').map(Number);return ab(m-1)+' '+y}const [y,m,d]=k.split('-').map(Number);return (g==='w'?'Sem. ':'')+d+' '+ab(m-1)};
+function kpiHTML(st){const k=[['P&L neto',sg$(st.net),st.net>=0?'up':'dn',`${st.w} ganadas · ${st.l} perdidas · ${st.be} BE`],['Win rate',pct(st.wr),'','sin contar BE'],['Profit factor',Number.isFinite(st.pf)?fx(st.pf):(st.n?'∞':'—'),'','ganancia / pérdida bruta'],['Expectativa',Number.isFinite(st.exp)?sg$(st.exp):'—',st.exp>=0?'up':'dn',Number.isFinite(st.avgR)?`${fx(st.avgR)} R por trade`:'sin riesgo registrado'],['Drawdown máx.',st.mdd?'−'+fmt$(st.mdd):'$0','dn','sobre cierres'],['Ganancia / pérdida media',`${fmt$(st.avgW)} / ${fmt$(st.avgL)}`,'',`rachas: +${st.bw} / −${st.bl}`]];
+  return k.map(([a,b,c,d])=>`<div class="kpi"><span>${a}</span><b class="${c}">${esc(b)}</b><small>${esc(d)}</small></div>`).join('')}
+function meter(label,val,pctv,cls){return`<div class="meter"><div class="ml"><span>${label}</span><b>${val}</b></div><div class="bar"><i class="${cls||''}" style="width:${Math.max(0,Math.min(100,pctv)).toFixed(1)}%"></i></div></div>`}
+function statRow(l,v,c){return`<div class="stat"><span>${l}</span><b class="${c||''}">${v}</b></div>`}
+function tradeLine(t){const o=t.result==='Abierta';return`<div class="otr"><div><b>${esc(t.sym)} · <span class="${t.dir==='short'?'dn':t.dir==='long'?'up':'mut'}">${esc(dirTxt(t))}</span></b> <span class="note">${esc(t.time||'')} NY · ${esc(t.setup||'Sin setup')}</span><div class="note num" style="margin-top:3px">${esc(t.qty)} @ ${esc(t.entry??'—')}${t.sl!=null?' · SL '+esc(t.sl):''}${t.tp!=null?' · TP '+esc(t.tp):''}${o&&N(t.risk)?' · riesgo '+esc(fmt$(t.risk)):''}${!o&&t.exit!=null&&t.exit!==''?' → '+esc(t.exit):''}</div></div>
+  <div class="tacts">${o?`<button class="btn sm g" data-res="TP" data-id="${esc(t.id)}">TP</button><button class="btn sm r" data-res="SL" data-id="${esc(t.id)}">SL</button><button class="btn sm y" data-res="BE" data-id="${esc(t.id)}">BE</button><button class="btn sm" data-res="MAN" data-id="${esc(t.id)}">±$</button>`:`<span class="rc ${esc(t.result)}">${t.result==='MAN'?'Manual':esc(t.result)}</span><b class="num ${N(t.pnl)>0?'up':N(t.pnl)<0?'dn':''}">${esc(sg$(t.pnl,2))}</b>`}<button class="btn sm" data-j="${esc(t.id)}">Journal</button></div></div>`}
+function renderAccView(){if(!S.accView){try{S.accView=localStorage.getItem('hermetic.accView')}catch(_){}}const a=accById(S.accView);
+  if(!a){if(S.accounts.length){location.hash='cuentas'}return}
+  $('#vt').textContent=a.name;const s=accStats(a),fund=a.kind==='fondeo',today=nyDate(),size=N(a.size)||0;
+  const all=S.trades.filter(t=>t.acc===a.id),open=all.filter(t=>t.result==='Abierta').sort(cmpT),cl=all.filter(closed).sort(cmpT),td=all.filter(t=>t.date===today).sort(cmpT),tdc=td.filter(closed),st=stats(cl),sd=stats(tdc);
+  // Cabecera
+  let status='<span class="rc MAN">En curso</span>';if(fund&&s.room!=null&&s.room<=0)status='<span class="rc SL">Drawdown alcanzado</span>';else if(fund&&N(a.target)&&s.profit>=N(a.target))status='<span class="rc TP">Objetivo alcanzado</span>';
+  let left=`<span class="tag ${fund?'fondeo':'real'}">${fund?'Fondeo · '+esc(a.phase||'Evaluación'):'Real'}</span> <span class="note">${esc(a.broker||'')} · ${esc(a.mode==='cfd'?'CFD':'Futuros')}</span>
+    <div class="bal">${esc(fmt$(s.bal,2))}</div><div class="num ${s.profit>=0?'up':'dn'}">${esc(sg$(s.profit,2))} <span class="mut">(${esc(pct(s.profit/(size||1)*100,2))})</span></div><div style="margin-top:10px">${status}</div>`;
+  const riskBase=a.riskBase==='dd'&&s.room!=null?s.room:s.bal,sugg=riskBase*N(a.riskPct)/100;
+  let right='';
+  if(fund){const dd=N(a.dd),room=s.room??dd,used=dd?(dd-room)/dd*100:0,tgt=N(a.target),rem=Math.max(0,tgt-s.profit);
+    right+=meter('Drawdown disponible',`${esc(fmt$(room))} de ${esc(fmt$(dd))}`,100-used,used>75?'d':used>45?'w':'g');
+    if(tgt)right+=meter('Avance al objetivo',`${esc(pct(Math.max(0,s.targetPct)))} · faltan ${esc(fmt$(rem))}`,s.targetPct);
+    if(N(a.daily)){const u=-Math.min(0,s.todayPnl)/N(a.daily)*100;right+=meter('Pérdida diaria usada hoy',`${esc(pct(u))} · quedan ${esc(fmt$(s.dailyRoom))}`,u,u>60?'d':'w')}
+    let trail='—';if(a.ddType==='static')trail=`Estático en ${fmt$(s.thr)}`;else if(N(a.stopAt)&&s.thr>=N(a.stopAt))trail=`Bloqueado en ${fmt$(a.stopAt)}`;else if(N(a.stopAt)){const lockAt=N(a.stopAt)+dd,ref=a.ddType==='eod'?s.eod:s.pk;trail=`Activo · se bloquea al cerrar sobre ${fmt$(lockAt)} (faltan ${fmt$(Math.max(0,lockAt-ref))})`}else trail='Activo (sin tope)';
+    right+=statRow('Umbral de liquidación',esc(s.thr!=null?fmt$(s.thr):'—'))+statRow('Trailing',esc(trail));
+    if(N(a.consist)){const need=s.best>0?s.best/(N(a.consist)/100):0,ok=!(s.consist>N(a.consist));right+=statRow('Consistencia',esc(s.profit>0?`mejor día ${pct(s.consist)} (máx. ${a.consist} %)`+(ok?'':` · necesitas ${fmt$(need)} de beneficio total`):`máx. ${a.consist} % del beneficio en un día`),ok?'':'wn')}
+    if(N(a.minDays))right+=statRow('Días operados',`${s.days} / ${esc(a.minDays)}`,s.days>=N(a.minDays)?'up':'');
+    const mc=effMaxC(a,s);if(mc)right+=statRow('Contratos permitidos',`${mc} mini · ${mc*10} micro`);
+    if(st.avgL>0&&room>0)right+=statRow('Margen en pérdidas promedio',`${Math.floor(room/st.avgL)} pérdidas de ${esc(fmt$(st.avgL))}`,room/st.avgL<3?'dn':'');
+    if(tgt&&rem>0&&s.days&&s.profit>0)right+=statRow('Proyección',`~${Math.ceil(rem/(s.profit/s.days))} días operativos al ritmo actual`);
+    right+=statRow('Riesgo sugerido por trade',`${esc(fmt$(sugg))} (${esc(a.riskPct)} % ${a.riskBase==='dd'?'del DD disponible':'del balance'})`);
+  }else{const mo=cl.filter(t=>t.date&&t.date.startsWith(today.slice(0,7))).reduce((x,t)=>x+N(t.pnl),0);
+    right+=statRow('Balance inicial',esc(fmt$(size,2)))+statRow('Rendimiento total',esc(pct(s.profit/(size||1)*100,2)),s.profit>=0?'up':'dn')+statRow('P&L del mes',esc(sg$(mo,2)),mo>=0?'up':'dn')+statRow('Drawdown máximo',esc(st.mdd?'−'+fmt$(st.mdd,2):'$0'),'dn')+statRow('Riesgo sugerido por trade',`${esc(fmt$(sugg,2))} (${esc(a.riskPct)} % del balance)`)}
+  $('#avHead').innerHTML=`<div class="avh"><div>${left}</div><div>${right}</div></div>`;
+  // Abiertas
+  const oRisk=open.reduce((x,t)=>x+N(t.risk),0);$('#avOpenN').textContent=open.length?`${open.length} abierta${open.length>1?'s':''} · riesgo total ${fmt$(oRisk)}`:'';
+  $('#avOpen').innerHTML=open.length?open.map(tradeLine).join(''):'<p class="note">No hay operaciones abiertas.</p>';
+  // Hoy
+  $('#avTodayD').textContent=longDate(today);const mt=N(a.maxTrades);
+  $('#avToday').innerHTML=`<div class="minik"><div class="kpi"><span>Trades</span><b class="${mt&&td.length>mt?'dn':''}">${td.length}${mt?' / '+esc(mt):''}</b></div><div class="kpi"><span>P&amp;L</span><b class="${sd.net>=0?'up':'dn'}">${esc(sg$(sd.net))}</b></div><div class="kpi"><span>G / P / BE</span><b>${sd.w} / ${sd.l} / ${sd.be}</b></div><div class="kpi"><span>R del día</span><b>${tdc.some(t=>N(t.risk)>0)?esc(fx(tdc.reduce((x,t)=>x+(N(t.risk)>0?N(t.pnl)/N(t.risk):0),0),2))+' R':'—'}</b></div></div>`+(tdc.length?tdc.map(tradeLine).join(''):'<p class="note">Sin operaciones cerradas hoy.</p>');
+  // Periodos
+  const g=S.gran,map=new Map();for(const t of cl){if(!t.date)continue;const k=pKey(t.date,g);if(!map.has(k))map.set(k,[]);map.get(k).push(t)}
+  const keys=[...map.keys()].sort();let run=size;const per=keys.map(k=>{const x=stats(map.get(k));run+=x.net;return{k,label:pLabel(k,g),st:x,bal:run}});
+  ABARS=per.slice(-({d:30,w:26,m:24}[g])).map(p=>({label:p.label,v:p.st.net}));
+  $('#avPer').innerHTML=per.length?per.slice().reverse().slice(0,90).map(p=>`<tr><td>${esc(p.label)}</td><td class="n num">${p.st.n}</td><td class="n num">${p.st.w} / ${p.st.l} / ${p.st.be}</td><td class="n num">${esc(pct(p.st.wr))}</td><td class="n num ${p.st.net>=0?'up':'dn'}">${esc(sg$(p.st.net,2))}</td><td class="n num">${esc(fmt$(p.bal,2))}</td></tr>`).join(''):'<tr><td colspan="6" class="note">Aún no hay operaciones cerradas.</td></tr>';
+  // Analytics
+  $('#avAnN').textContent=cl.length?`${cl.length} operaciones cerradas · ${cl[0].date} → ${cl[cl.length-1].date}`:'';
+  $('#avKpis').innerHTML=kpiHTML(st);AEQ=st.curve.map(x=>size+x);
+  $('#avSetup').innerHTML=rows(group(cl,t=>t.setup||'Sin setup'));
+  $('#avDow').innerHTML=rows(group(cl.filter(t=>t.date),t=>DOW[dowOf(t.date)],['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']));
+  $('#avHour').innerHTML=rows(group(cl,t=>{const m=toMin(t.time);return m==null?null:fromMin(Math.floor(m/30)*30)},Array.from({length:48},(_,i)=>fromMin(i*30))));
+  drawEq()}
+function drawBars(){const s=$('#aBars');if(!s)return;const W=s.clientWidth,H=s.clientHeight,v=ABARS;if(!W)return;
+  if(!v.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8ea3cc" font-size="14">Sin operaciones cerradas todavía</text>`;return}
+  const sm=W<520,p={l:sm?6:58,r:10,t:12,b:26},mx=Math.max(0,...v.map(x=>x.v)),mn=Math.min(0,...v.map(x=>x.v)),rg=(mx-mn)||1,Y=x=>p.t+(mx-x)*(H-p.t-p.b)/rg,bw=(W-p.l-p.r)/v.length,step=Math.ceil(v.length/(sm?5:10));
+  let g=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(155,184,255,.45)"/>`;
+  if(!sm)for(const val of [mx,mn])if(val)g+=`<text x="${p.l-8}" y="${Y(val)+4}" text-anchor="end" fill="#8ea3cc" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace">${esc(sg$(val))}</text>`;
+  v.forEach((d,i)=>{const x=p.l+i*bw+bw*.15,w=Math.max(2,bw*.7),y0=Y(0),y1=Y(d.v),c=d.v>=0?'#2fe0a0':'#ff5d7d';
+    g+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,Math.abs(y1-y0)).toFixed(1)}" rx="3" fill="${c}" opacity=".85"><title>${esc(d.label)}: ${esc(sg$(d.v,2))}</title></rect>`;
+    if(i%step===0)g+=`<text x="${(x+w/2).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="#8ea3cc" font-size="10.5">${esc(d.label)}</text>`});
+  s.innerHTML=g}
+$('#avGran').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.gran=b.dataset.g;$$('#avGran .chip').forEach(x=>x.classList.toggle('on',x===b));renderAccView()};
+$('#avCalc').onclick=()=>{$('#cAcc').value=S.accView;location.hash='riesgo';onAccChange()};
+$('#avEdit').onclick=()=>{const a=accById(S.accView);if(a)openAcc(a)};
 
 /* ---------- Calculadora ---------- */
 let lastCalcAcc=null,CALC=null;
@@ -759,12 +854,12 @@ function tick(){$('#cNY').textContent=hm('America/New_York',true);$('#cLP').text
 setInterval(tick,1000);
 
 /* ---------- Router y render ---------- */
-const VIEWS={panel:'Panel de rendimiento',semanal:'Reporte macro semanal',diario:'Reporte diario',cuentas:'Cuentas',riesgo:'Calculadora de riesgo',journal:'Journal de trading',noticias:'Noticias ForexFactory'};
-function route(){closeDrawer();const v=(location.hash||'#panel').slice(1);S.view=VIEWS[v]?v:'panel';$$('.view').forEach(x=>x.hidden=x.id!=='v-'+S.view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+S.view));$('#vt').textContent=VIEWS[S.view];$('#accF').hidden=!['panel','journal'].includes(S.view);render();scrollTo(0,0)}
+const VIEWS={cuenta:'Cuenta',panel:'Panel de rendimiento',semanal:'Reporte macro semanal',diario:'Reporte diario',cuentas:'Cuentas',riesgo:'Calculadora de riesgo',journal:'Journal de trading',noticias:'Noticias ForexFactory'};
+function route(){closeDrawer();const v=(location.hash||'#panel').slice(1);S.view=VIEWS[v]?v:'panel';$$('.view').forEach(x=>x.hidden=x.id!=='v-'+S.view);$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(S.view==='cuenta'?'cuentas':S.view)));$('#vt').textContent=VIEWS[S.view];$('#accF').hidden=!['panel','journal'].includes(S.view);render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#accF').onchange=e=>{S.acc=e.target.value;render()};
 let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;fillAccSelects();const v=S.view;
-  if(v==='panel')renderPanel();else if(v==='semanal'||v==='diario')renderReports(v);else if(v==='cuentas')renderAccounts();else if(v==='riesgo'){calc();renderReg()}else if(v==='journal')renderJournal();else if(v==='noticias')renderFF();
+  if(v==='panel')renderPanel();else if(v==='semanal'||v==='diario')renderReports(v);else if(v==='cuentas')renderAccounts();else if(v==='riesgo'){calc();renderReg()}else if(v==='journal')renderJournal();else if(v==='noticias')renderFF();else if(v==='cuenta')renderAccView();
   if(S.drawer)renderDrawer()})}
 
 /* ---------- Supabase: sesión y datos ---------- */
