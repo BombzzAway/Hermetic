@@ -586,8 +586,9 @@ $('#aPreset').onchange=()=>{const f=FIRMS[$('#aPreset').value];if(!f||!f.size)re
 $('#accForm').onsubmit=async e=>{e.preventDefault();const o=editAcc?clone(editAcc):{createdAt:Date.now()};for(const [k,id] of Object.entries(AF)){const v=$('#'+id).value;o[k]=NUMF.includes(k)?N(v):v}
   if(o.kind!=='fondeo'){for(const k of ['target','dd','stopAt','daily','maxC','consist','minDays'])o[k]=0}
   await put('accounts',editAcc?editAcc.id:'a'+uid(),o);$('#ovAcc').hidden=true;toast('Cuenta guardada','ok')};
-$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.hidden=true}));
-addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov').forEach(o=>o.hidden=true);closeDrawer()}});
+// Los formularios solo se cierran con ✕ o Cancelar; un clic fuera solo cierra el visor de capturas.
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===o&&o.id==='ovLb'))o.hidden=true}));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ovLb').hidden){$('#ovLb').hidden=true;return}if(!$('#ovAcc').hidden||!$('#ovGen').hidden||!$('#ovLogin').hidden)return;closeDrawer()}});
 function confirmBox(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="acts"><button class="btn r" id="gOk">Confirmar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gOk').onclick=async()=>{$('#ovGen').hidden=true;await fn()}}
 function askNum(t,m,fn){$('#gen').innerHTML=`<h3>${esc(t)}</h3><p class="mut">${esc(m)}</p><div class="f"><input id="gIn" type="number" step="any" inputmode="decimal"></div><div class="acts"><button class="btn pri" id="gOk">Guardar</button><button class="btn" data-close>Cancelar</button></div>`;$('#ovGen').hidden=false;$('#gIn').focus();$('#gOk').onclick=async()=>{const v=$('#gIn').value;if(v==='')return;$('#ovGen').hidden=true;await fn(N(v))}}
 
